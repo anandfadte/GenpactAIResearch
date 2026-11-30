@@ -1,25 +1,24 @@
 # Deep Research
 
-> Find where the 24 points of excess cost growth actually live. (~8 minutes)
+> Interrogate the distribution cost data and find the segment driving the gap. (~8 minutes)
 
 ## research_mode
-Analytical Deep-Dive | Decomposing cloud spend into usage-driven growth vs. waste categories and quantifying savings
+Analytical Deep-Dive | Comparing cost and revenue metrics at the same segment level to identify where the cost-to-income ratio is breaking down
 
 ## context
 
-Now that you have profiled your sources, use your AI tool to conduct the actual analysis. Your goal is to separate legitimate cost growth (driven by real usage) from waste (costs growing faster than or independent of usage).
+Your pod now has its triaged sources and two priority hypotheses. Interrogate the distribution cost data systematically: profile it first, then test your hypotheses by broker tier and channel. The aggregate 41% cost growth and 14% new business growth numbers are the starting point, not the answer. The answer is in which specific segment is driving the gap.
 
 ## do_this
 
-1. Profile the data before analysing it. Know what services, time periods, and cost categories you have.
-2. Classify cost growth by type: usage-driven, price-driven, waste, or new services. Where does cost grow faster than usage?
-3. Quantify the waste categories. For each one, estimate the monthly savings if addressed.
-4. Test the main finding from the other direction. If the data points to one category, ask whether a different category might be larger in aggregate.
+1. Profile the data before analysing it. Know what broker tiers, channels, products, and time periods are covered before you interpret any cost figures.
+2. Test your top 2 hypotheses by calculating cost and new business written at the same segment level. For each broker tier or channel, ask: what is the cost per £ of new business written? Where does the ratio break down most severely?
+3. Bring in the new business mix report. Does the segment with the highest cost-to-revenue ratio correspond to a specific product line or broker type? A concentration in one tier is a very different problem than a market-wide rate increase.
 
 ## prompting_guideline
 
-Ask your AI to show its working, not just conclusions. Have it calculate cost and usage metrics for each of the top 10 services over 12 months and flag any service where cost growth exceeds usage growth by more than 10%. If it gives you generic advice like "right-size your instances," push back: ask which specific service categories have the largest gap between cost growth and usage growth, and have it quantify the dollar opportunity for each. Low utilisation might mean an oversized instance or it might mean it handles traffic spikes: the data alone does not tell you which.
+Ask your AI to show its working, not just conclusions. Have it calculate the cost-to-new-business ratio for each broker tier and rank them from worst to best. If it gives you a market benchmark comparison, redirect: ask it to focus on the internal data first and identify which specific broker tier or segment has seen cost grow at more than twice the rate of new business. Then ask: what share of total distribution cost does that segment represent?
 
 ## checkpoint
 
-Can you quantify the savings opportunity in at least three categories with monthly dollar amounts? If you can say "$180K per month from orphaned resources, $120K per month from commitment discounts, $80K per month from redundant tools," you are on track.
+Can your pod name the specific broker tier or channel where the cost-to-income ratio is worst, what share of total distribution cost it represents, and what that implies for the COO's decision? If your answer is "costs are high across the board," you have not segmented the data yet.

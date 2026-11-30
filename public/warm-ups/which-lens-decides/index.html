@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -811,8 +811,8 @@ button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; 
         <span class="breakdown-pts" id="br-step2-pts"></span>
       </div>
       <div class="breakdown-row">
-        <span class="breakdown-label"><strong>Step 3:</strong> Confidence check</span>
-        <span class="breakdown-pts">+20</span>
+        <span class="breakdown-label" id="br-step3-label"><strong>Step 3:</strong> Confidence check</span>
+        <span class="breakdown-pts" id="br-step3-pts">+20</span>
       </div>
       <div class="breakdown-row hidden" id="br-clues">
         <span class="breakdown-label" id="br-clues-label"></span>
@@ -870,7 +870,7 @@ button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; 
 
 <script>
 /* ─── State ─── */
-var score = 0, cluesUsed = 0, step1Pts = 0, step2Pts = 0;
+var score = 0, cluesUsed = 0, step1Pts = 0, step2Pts = 0, confidencePts = 0;
 var decision = null, actionChoice = null, confidence = null, humanUnlocked = false;
 var step2Marked = false, step3Marked = false;
 var timerSeconds = 240, timerRunning = false, timerInterval = null;
@@ -1010,7 +1010,7 @@ function unlockHumanLensManual(btn) {
   var orig = btn.innerHTML;
   btn.innerHTML = '<svg class="spin-icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-5.86L23 10"/></svg>&nbsp;Revealing…';
   setTimeout(function() {
-    spawnStars(btn, 10, 80);
+    spawnParticles(btn);
     unlockHumanLens();
   }, 1100);
 }
@@ -1117,7 +1117,7 @@ function syncTimer() {
   var sb = document.getElementById('btn-start');
   el.textContent = formatTime(timerSeconds);
   el.className = 'timer-display' + (timerSeconds===0 ? ' done' : timerSeconds<=30 && timerRunning ? ' urgent' : '');
-  st.textContent = timerSeconds===0 ? "Time’s up — make the call" : timerRunning ? "Time is running" : "Ready when you are";
+  st.textContent = timerSeconds===0 ? "Time's up — make the call" : timerRunning ? "Time is running" : "Ready when you are";
   sb.disabled = timerRunning || timerSeconds===0;
 }
 function startTimer() {
@@ -1132,9 +1132,9 @@ function chooseDecision(choice) {
   /* Reverse all previously accumulated pts before switching */
   score -= step1Pts;
   score -= step2Pts;
-  if (confidence !== null) score -= 20;
+  if (confidence !== null) score -= confidencePts;
   document.getElementById('score-display').textContent = Math.max(0, score);
-  decision = choice; actionChoice = null; confidence = null;
+  decision = choice; actionChoice = null; confidence = null; confidencePts = 0;
   var keepBtn = document.getElementById('btn-keep');
   var overBtn = document.getElementById('btn-overrule');
   var fb = document.getElementById('step1-feedback');
@@ -1148,7 +1148,7 @@ function chooseDecision(choice) {
     document.getElementById('step1-icon').innerHTML = '<polyline points="20 6 9 17 4 12"/>';
     document.getElementById('step1-label').textContent = 'Good call — +40 pts';
     document.getElementById('step1-title').textContent = 'You looked past the data and caught what the AI missed. The count was correct. The meaning was not.';
-    document.getElementById('step1-desc').textContent = 'That gap — between what AI counted and what actually happened — is exactly what today’s session is about.';
+    document.getElementById('step1-desc').textContent = 'That gap — between what AI counted and what actually happened — is exactly what today\'s session is about.';
     revealEl(fb); nudge.classList.add('hidden');
     spawnPtsBadge(40, overBtn); animateScore(prev, score); markTrackerStep(1, 40);
     document.getElementById('cost-box').innerHTML = '<strong>Now you need to act.</strong> You can recover <strong>$2,000 a month, $24,000 a year</strong> in wasted spend — but you need to verify with HR first.';
@@ -1225,19 +1225,23 @@ function chooseAction(key) {
 function resetStep3UI() {
   document.getElementById('btn-high').className = 'choice-btn';
   document.getElementById('btn-low').className  = 'choice-btn';
-  confidence = null; step3Marked = false;
+  confidence = null; confidencePts = 0; step3Marked = false;
 }
 function chooseConfidence(choice) {
   if (!decision || !actionChoice || confidence === choice) return;
-  /* Reverse previous +20 if re-picking */
-  if (confidence !== null) score -= 20;
+  /* Reverse previous pts if re-picking */
+  if (confidence !== null) score -= confidencePts;
   confidence = choice;
-  var prev = score; score += 20;
+  /* Calibrated = confident when correct, uncertain when wrong; +20 else +15 */
+  var calibrated = (decision === 'overrule' && choice === 'high') || (decision === 'keep' && choice === 'low');
+  confidencePts = calibrated ? 20 : 15;
+  var prev = score; score += confidencePts;
   document.getElementById('btn-high').className = 'choice-btn' + (choice==='high' ? ' selected' : '');
   document.getElementById('btn-low').className  = 'choice-btn' + (choice==='low'  ? ' selected' : '');
-  spawnPtsBadge(20, document.getElementById('btn-'+choice));
+  spawnPtsBadge(confidencePts, document.getElementById('btn-'+choice));
   animateScore(prev, score);
-  if (!step3Marked) { step3Marked = true; markTrackerStep(3, 20); }
+  if (!step3Marked) { step3Marked = true; markTrackerStep(3, confidencePts); }
+  else { var el = document.getElementById('step3-pts-label'); if (el) el.textContent = '+'+confidencePts+' pts'; }
   setTimeout(function() { showScorecard(); }, 700);
 }
 
@@ -1262,6 +1266,11 @@ function showScorecard() {
   document.getElementById('br-step2-label').innerHTML = '<strong>Step 2:</strong> ' + (s2labels[actionChoice] || '');
   document.getElementById('br-step2-pts').textContent = step2Pts > 0 ? '+'+step2Pts : '0';
   document.getElementById('br-step2-pts').className = 'breakdown-pts' + (step2Pts===0 ? ' zero' : '');
+  /* Step 3 label reflects calibration */
+  var calibrated = (decision === 'overrule' && confidence === 'high') || (decision === 'keep' && confidence === 'low');
+  document.getElementById('br-step3-label').innerHTML = '<strong>Step 3:</strong> ' + (calibrated ? 'Well-calibrated confidence' : 'Confidence — slight mismatch');
+  document.getElementById('br-step3-pts').textContent = '+' + confidencePts;
+  document.getElementById('br-step3-pts').className = 'breakdown-pts' + (confidencePts < 20 ? ' deduct' : '');
   if (cluePenalty > 0) {
     document.getElementById('br-clues-label').innerHTML = '<strong>Clues used:</strong> ' + cluesUsed + ' × −5 pts';
     document.getElementById('br-clues-pts').textContent = '−' + cluePenalty;
@@ -1273,14 +1282,14 @@ function showScorecard() {
     document.getElementById('br-total').classList.add('hidden');
   }
   var takeaway;
-  if (cluesUsed === 0 && decision === ‘overrule’)
-    takeaway = ‘<strong>Perfect sequence, no clues needed.</strong> You identified the gap in the AI\’s data, acted on the human finding, and chose the most defensible path forward. That is the human-in-the-loop working exactly as it should.’;
+  if (cluesUsed === 0 && decision === 'overrule')
+    takeaway = '<strong>Perfect sequence, no clues needed.</strong> You identified the gap in the AI\'s data, acted on the human finding, and chose the most defensible path forward. That is the human-in-the-loop working exactly as it should.';
   else if (finalScore >= 85)
-    takeaway = ‘<strong>Right call, right action.</strong> You correctly overruled the AI and chose the best follow-up. Using ‘ + cluesUsed + (cluesUsed === 1 ? ‘ clue’ : ‘ clues’) + ‘ was a reasonable call — the goal next time is to reach the same conclusion with less scaffolding.’;
+    takeaway = '<strong>Right call, right action.</strong> You correctly overruled the AI and chose the best follow-up. Using ' + cluesUsed + (cluesUsed === 1 ? ' clue' : ' clues') + ' was a reasonable call — the goal next time is to reach the same conclusion with less scaffolding.';
   else if (finalScore >= 65)
-    takeaway = ‘<strong>Right direction.</strong> You correctly overruled the AI. Next time, trust your read a step earlier — fewer clues, same conclusion.’;
+    takeaway = '<strong>Right direction.</strong> You correctly overruled the AI. Next time, trust your read a step earlier — fewer clues, same conclusion.';
   else
-    takeaway = ‘<strong>Right instinct on the core call.</strong> The follow-through needed one more check — verify with HR before any cancellation.’;
+    takeaway = '<strong>Right instinct on the core call.</strong> The follow-through needed one more check — verify with HR before any cancellation.';
   document.getElementById('scorecard-takeaway-text').innerHTML = takeaway;
   /* Cost Reveal */
   var humanMins = 15 + cluesUsed * 10;
@@ -1303,7 +1312,7 @@ function showScorecard() {
   if (decision === 'overrule' && cluesUsed === 0) {
     insightHtml = '<strong>Optimal balance.</strong> AI did the data work in seconds for under a cent. You read the gap from the numbers alone and acted — no manual digging needed.';
   } else if (decision === 'overrule') {
-    insightHtml = '<strong>Good balance.</strong> AI flagged the spike. The ' + humanStr + ' human check confirmed what it couldn’t see. That manual work recovered $24,000 a year.';
+    insightHtml = '<strong>Good balance.</strong> AI flagged the spike. The ' + humanStr + ' human check confirmed what it could not see. That manual work recovered $24,000 a year.';
   } else {
     insightHtml = '<strong>Reframe the cost.</strong> The AI analysis cost $0.003. Acting on it unverified costs $2,000 a month. The cheap step was not the risky one — the unverified step was.';
   }
@@ -1319,7 +1328,7 @@ function showScorecard() {
 /* ─── Reset ─── */
 function resetActivity() {
   resetTimer();
-  score = 0; cluesUsed = 0; step1Pts = 0; step2Pts = 0;
+  score = 0; cluesUsed = 0; step1Pts = 0; step2Pts = 0; confidencePts = 0;
   decision = null; actionChoice = null; confidence = null; humanUnlocked = false;
   step2Marked = false; step3Marked = false;
   document.getElementById('score-display').textContent = '0';

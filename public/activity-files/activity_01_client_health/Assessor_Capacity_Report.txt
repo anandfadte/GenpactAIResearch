@@ -1,0 +1,72 @@
+METLIFE UK — GIP CLAIMS ASSESSMENT
+ASSESSOR CAPACITY REPORT | SEPTEMBER 2024 – FEBRUARY 2025
+Prepared by: Workforce Planning | Last updated: 28 February 2025
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HEADCOUNT SUMMARY
+-----------------
+Permanent assessors:         8 (stable throughout reporting period)
+Contractor/agency cover:     0
+Vacancies:                   0
+Average years of experience: 6.4 years
+
+No assessors left during the reporting period. No new assessors joined.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MONTHLY THROUGHPUT
+------------------
+Month       | Cases Received | Cases Closed | In-Progress (EOM) | Avg Days Open
+Sep 2024    | 38             | 36           | 14                | 8.7
+Oct 2024    | 41             | 39           | 16                | 9.1
+Nov 2024    | 39             | 37           | 18                | 9.4
+Dec 2024    | 35             | 34           | 19                | 10.2
+Jan 2025    | 44             | 31           | 32                | 15.3
+Feb 2025    | 47             | 24           | 55                | 23.8
+
+Note: The increase in cases received in January and February reflects seasonal patterns
+consistent with prior years. The increase in average days open is being monitored.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ASSESSOR ALLOCATION — CURRENT
+------------------------------
+Assessor ID | Specialisation        | Active Caseload | Target Caseload
+A01         | Musculoskeletal       | 9               | 8
+A02         | Complex/High Value    | 11              | 8
+A03         | Mental Health         | 7               | 8
+A04         | General               | 8               | 8
+A05         | General               | 8               | 8
+A06         | General               | 7               | 8
+A07         | Complex/High Value    | 13              | 8
+A08         | General               | 7               | 8
+
+Total active caseload: 70 | Total target: 64
+
+Note: A02 and A07 (Complex/High Value specialists) are currently carrying above-target
+caseloads. HR is monitoring.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TIME ALLOCATION (Estimated, February 2025)
+------------------------------------------
+Activity                        | % of Assessor Time
+Active case assessment          | 38%
+Provider chasing / re-submissions | 42%
+Administration / reporting      | 12%
+Training / team meetings        | 8%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RECOMMENDATION
+--------------
+Workforce Planning is reviewing options including temporary resource uplift. The team
+is currently resourced for approximately 64 active cases at standard throughput. Current
+active caseload of 70 is above target but within manageable range.
+
+No immediate headcount change is recommended at this time. A further review will be
+conducted at end of Q1 2025.
+
+Prepared by: D. Okonkwo, Senior Workforce Analyst
+Contact: d.okonkwo@metlifeuk.com

@@ -1,47 +1,69 @@
 # Deliver & Debrief
 
-> Build the leakage report, present it, then see how the activity was designed. (~7 minutes)
+> Build the CFO briefing, present it, then see how the activity was designed. (~7 minutes)
 
 ## research_mode
-Executive Communication | Packaging reconciliation findings into a board-ready leakage report with recovery priorities
+Executive Communication | Packaging billing gap analysis into a board-ready briefing that names the root cause, sizes each factor, and sets out a recovery action
 
 ## context
 
-Your output is a one-page revenue leakage report. Write it for someone preparing for an earnings call, not someone who wants to understand your methodology. The CFO needs to know the total gap, what is driving it, how much is recoverable, and what to do first.
+Your output is a one-page CFO briefing. Write it for someone presenting at a board in ten days, not for someone who wants to understand your methodology. The CFO needs to know where the gap came from, what the largest contributing factor is, and what changes immediately.
+
+The format is fixed:
+
+**FINDING** — One sentence. What is the primary root cause of the £2.1M gap?
+
+**EVIDENCE** — Three bullet points. Each must reference a specific number from the billing data or the amendment log.
+
+**SO WHAT** — One sentence. What does this mean for MetLife UK financially and operationally?
+
+**RECOMMENDATION** — One sentence. What specifically should change first to close the gap and prevent recurrence?
 
 ## do_this
 
-1. Brief your AI tool with your three insights, the audience, and the output format. Use the prompting guideline below as your template.
-2. Review the first draft as a group. Check every number traces to your data, tighten the language, cut anything you cannot support.
+1. Brief your AI tool with your three insights, the audience, and the fixed format above. Say explicitly: "Do not add any claims or numbers beyond what I have given you."
+2. Review the first draft as a group. Check every number traces back to the billing reconciliation data or the amendment log. Tighten the language. Cut anything you cannot support.
 3. Choose a presenter and share the deliverable with the group.
 
 Discuss as a group:
 - Which source did you trust most? What earned that trust?
-- Where did the AI change your thinking? Where did you overrule it?
+- Where did AI change your thinking? Where did you overrule it?
 - If you had one more hour, what would you verify first?
 
 ## prompting_guideline
 
-Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the exact format you need. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this report, not the AI's. Everyone in the group should read the final version once before it is presented.
+Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the fixed format. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this briefing, not the AI's. Everyone in the group should read the final version once before it is presented.
 
 ## checkpoint
 
-Could the CFO use this report to explain the revenue gap to analysts on the earnings call without asking you a single clarifying question? That is the standard.
+Could the CFO present this at the quarterly board without asking you a single clarifying question? That is the standard.
 
 ## reveal_distractors
 
-**Finance VP Email:** The email blamed account managers for "not submitting hours on time." This is true for about $380K of the gap (9%). The email takes a real but small problem and presents it as the explanation. If your group accepted the timesheet narrative, you missed the larger systemic causes.
+**Finance Month-End Commentary:** The commentary states that the billing gap is "primarily attributable to the Q3 billing system migration, which resulted in duplicate suppression and delayed invoice generation for affected schemes." This is partially true — the system migration caused billing delays for 31 schemes, accounting for approximately £250k of the gap. But the commentary presents a partial cause as the full explanation. The Finance team identified the migration because it was visible and recent. If your pod accepted this explanation, you accounted for 12% of the gap and left 88% unexplained.
+
+**New Business Pipeline:** The pipeline report shows £18.3M of new group protection business in progress, with projected completions over the next two quarters. This document is entirely about future business — it has no bearing on premiums that have already gone uncollected from active schemes. If your pod spent time on this document, you were researching revenue that does not yet exist rather than revenue that already should have been collected.
 
 ## reveal_quirks
 
-**47 delivery records with project codes that do not exist in the billing system.** These are projects from an acquisition completed 8 months ago. The acquired company's project codes were never migrated into the billing system. They represent $1.1M of the gap and are the single largest category, but only if you noticed the code mismatch.
+**68% of gap schemes had a mid-term amendment logged in the 90 days before the billing date.** When the billing reconciliation data is cross-referenced with the policy amendment log, a clear pattern emerges: the schemes with the largest billing gaps are disproportionately those that processed a mid-term change — a membership addition, a membership removal, or a benefit change — in the preceding quarter. This is the tell. If your pod did not cross-reference the two data sources, you would have seen a spread of gaps across schemes without finding the common factor.
 
-**Three "premium support" service lines are billed quarterly in arrears, not monthly.** If you flagged these as unbilled, they are not actually leakage. They will appear on next quarter's invoices. This is roughly $420K that looks like leakage but is not.
+**The billing system requires a manual update within 30 days of a policy amendment being processed.** The amendment log shows an average of 47 days between amendment processing and billing update — 17 days over the required window. For schemes with large membership changes, the update typically arrives after the quarterly billing run, causing the amendment to miss the invoice cycle entirely.
 
 ## reveal_insight_path
 
-The leakage breaks into three categories: unmigrated acquisition projects ($1.1M), where delivery records exist but project codes do not map to the billing system and the amount is fully recoverable once codes are mapped; scope creep on fixed-fee contracts ($1.6M), where additional work was delivered beyond contract scope and never change-ordered, which is partially recoverable and requires client conversations; and time-and-materials underreporting ($1.1M), where billable hours were recorded in the delivery system but not submitted to billing, primarily in two service lines with manual timesheet processes, which is recoverable with a process fix. The remaining $400K is timing (quarterly billing) and genuine write-offs.
+The gap breaks into three components. The largest — £1.4M, representing 67% of the total — comes from member count changes that were processed in the amendment log but not reflected in the billing system before the quarterly invoice run. The required 30-day update window is being missed by an average of 17 days. For schemes with more than 500 members, where membership movements are frequent and complex, the miss rate is 83%.
+
+The second component — £250k, representing 12% — is the Q3 system migration issue the Finance commentary identified. This is real but minor, and it is non-recurring.
+
+The third component — £280k, representing 13% — comes from benefit uplifts and policy design changes processed in the amendment log that were not reflected in the premium rates at renewal. These require manual pricing adjustments that the renewal team missed for 14 schemes.
+
+The remaining £170k is a combination of data quality errors and timing differences across a number of small schemes.
+
+The process fix is straightforward: automate the billing update trigger to fire when an amendment is processed, eliminating the manual 30-day window dependency. For the current gap, the priority is the high-amendment, high-gap schemes — a manual retrospective billing run for the top 40 schemes by gap value recovers approximately £1.1M within 30 days.
+
+The Finance commentary is not wrong. It is just incomplete. The system migration caused the most visible delay, but the amendment process gap is the structural cause.
 
 ## reveal_takeaway
 
-Find one pair of systems in your own work that should agree but might not, and run them through the same matching process with your AI tool this week. Systematic reconciliation surfaces gaps you would never catch by reviewing either system alone.
+Within the next week, identify one reconciliation in your own work — two systems that should agree — and ask your AI tool to find where they diverge and what the diverging records have in common. The pattern that connects the gap records is almost always more informative than the size of the gap itself.

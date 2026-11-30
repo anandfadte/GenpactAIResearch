@@ -1,47 +1,65 @@
 # Deliver & Debrief
 
-> Build the bottleneck map, present it, then see how the activity was designed. (~7 minutes)
+> Build the account health assessment, present it, then see how the activity was designed. (~7 minutes)
 
 ## research_mode
-Executive Communication | Packaging process analysis into a board-ready bottleneck map with quantified fix priorities
+Executive Communication | Packaging claims concentration analysis into a renewal recommendation the account leader can act on
 
 ## context
 
-Your output is a one-page bottleneck map. Write it for someone who has 10 minutes before a board meeting. The COO needs to know which stage is broken, how many days it is adding, and what to do first within 30 days.
+Your output is a one-page account health assessment. Write it for someone preparing for a renewal negotiation in six weeks, not for someone who wants to understand your methodology. The account leader needs to know whether the claims increase is real, where it is concentrated, and what that means for the renewal decision.
+
+The format is fixed:
+
+**FINDING** — One sentence. What does the claims data actually show about this account?
+
+**EVIDENCE** — Three bullet points. Each must reference a specific number from the claims experience data.
+
+**SO WHAT** — One sentence. What does this mean for the renewal decision?
+
+**RECOMMENDATION** — One sentence. What specifically should the account leader do before the renewal conversation?
 
 ## do_this
 
-1. Brief your AI tool with your three insights, the audience, and the output format. Use the prompting guideline below as your template.
-2. Review the first draft as a group. Check every number traces to your data, tighten the language, cut anything you cannot support.
+1. Brief your AI tool with your three insights, the audience, and the fixed format above. Say explicitly: "Do not add any claims or numbers beyond what I have given you."
+2. Review the first draft as a group. Check every number traces back to the claims data. Tighten the language. Cut anything you cannot support.
 3. Choose a presenter and share the deliverable with the group.
 
 Discuss as a group:
 - Which source did you trust most? What earned that trust?
-- Where did the AI change your thinking? Where did you overrule it?
+- Where did AI change your thinking? Where did you overrule it?
 - If you had one more hour, what would you verify first?
 
 ## prompting_guideline
 
-Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the exact format you need. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this analysis, not the AI's. Everyone in the group should read the final version once before it is presented.
+Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the fixed format. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this assessment, not the AI's. Everyone in the group should read the final version once before it is presented.
 
 ## checkpoint
 
-Could the COO take this into a board meeting and present it without asking you a single clarifying question? That is the standard.
+Could the account leader take this into the renewal negotiation and act on it without asking you a single clarifying question? That is the standard.
 
 ## reveal_distractors
 
-**Ops Director Memo:** The memo blamed the carrier switch that happened in Month 2. This is partially true: the new carrier's average delivery time is 1.2 days longer. But the carrier switch only explains 1.2 of the 7 days. If your group anchored on "it's the carrier," the memo sent you down a path that explains only 17% of the problem.
+**Relationship Manager Call Notes:** The notes are optimistic — "great relationship, no concerns raised, client very happy with the service." The relationship manager has worked this account for four years and genuinely believes there is no risk. But the notes contain no reference to the claims data at all. A relationship assessment and a risk assessment are different things. If your pod weighted the RM's view alongside the data, you gave equal standing to a source that is not evidence-based.
+
+**Market Comparison Brief:** The brief shows MetLife UK's group income protection premium rates are within the market range for group protection schemes. This is accurate — but the market benchmark covers a mixed population of employers across all industries and occupational classes. Stonebridge Logistics employs a large proportion of HGV drivers, which is a higher-risk occupational category than the market average. Benchmarking MetLife UK's blended rate against a mixed-industry market rate is not a valid comparison for this specific account.
 
 ## reveal_quirks
 
-**182 orders with no "picked" timestamp.** These orders were fulfilled directly from a pop-up warehouse that bypasses the normal WMS. They have the fastest cycle times in the dataset but skew the picking stage average downward if not filtered out.
+**HGV drivers aged 40–55 represent 23% of scheme membership but 61% of claims spend over 18 months.** The aggregate 28% increase in claim frequency conceals an extreme concentration. When the data is broken down by occupational category and age band, the aggregate trend almost disappears for the other groups. If your pod worked with the aggregate 28% figure without decomposing it, you would have assessed a broadly deteriorating account rather than a concentrated risk in one segment.
 
-**Weekend orders are counted but the warehouse does not operate weekends.** If you calculated cycle time without accounting for non-working days, every order placed Friday evening appears to have a 2-day picking delay that is actually just the weekend.
+**The renewal pricing proposal uses blended scheme experience.** The premium calculation in the proposal is based on the scheme's overall claims experience, not the occupational concentration. This means the high-risk HGV driver cohort is effectively cross-subsidised by the lower-risk office worker cohort. The proposal would price an underwriting risk that the data does not support.
 
 ## reveal_insight_path
 
-The blowout is primarily a handoff and queue time story. Picking and packing times barely changed (+0.3 days). The real delay is in two places: a 3.1-day queue between "packed" and "carrier pickup" caused by the new carrier's twice-weekly collection schedule (down from daily), and a 2.4-day delay in order processing caused by a system migration that broke the auto-routing to warehouse 2, sending 80% of volume to warehouse 1. The fixable parts: restore daily carrier pickup (3.1 days recovered) and fix the routing logic (2.4 days recovered). Together, that gets you from 11 days back to roughly 5.5 days within 30 days.
+This is not a broadly deteriorating account. Three of the four occupational groups in the scheme show stable or improving claims experience. The 28% aggregate increase is driven almost entirely by one segment: HGV drivers aged 40 to 55, who have seen a 94% increase in claim frequency over 18 months — driven primarily by musculoskeletal claims associated with the physical nature of the role.
+
+The renewal pricing proposal does not reflect this concentration. Using blended scheme experience, the proposal underprices the HGV cohort by an estimated 18 to 22%. Renewing at the proposed rate locks in a loss on the highest-risk members of the scheme.
+
+The relationship manager's confidence is not misplaced — the client relationship is strong. But a strong relationship is not the same as a correctly priced book. The account leader's question — "is James's confidence based on data or on a good working relationship?" — has a clear answer: it is based on the relationship.
+
+The right action before the renewal: re-run the pricing based on occupational concentration, have a data-led conversation with the client about the HGV claims trend, and consider whether the scheme design should include occupational class adjustments going forward.
 
 ## reveal_takeaway
 
-Pick one workflow from your own work that has slowed down. Apply the same stage-by-stage decomposition with your AI tool before the week is out. Measuring delay by stage, rather than looking at the end-to-end average, will show you where the problem actually lives.
+Within the next week, take one client account where you have aggregate performance data and ask your AI tool to decompose it by one additional dimension — occupational group, geography, product type, tenure. An aggregate trend that looks manageable often conceals a concentration that changes the decision entirely.

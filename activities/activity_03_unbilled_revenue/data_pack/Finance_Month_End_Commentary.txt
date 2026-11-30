@@ -1,0 +1,77 @@
+METLIFE UK — FINANCE
+MONTH END COMMENTARY: OCTOBER 2024
+Group Protection — Premium Income
+Prepared by: Finance Business Partnering | 12 November 2024
+INTERNAL — DRAFT FOR REVIEW
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 1: SUMMARY
+
+Group Protection premium income for October 2024 was broadly in line with
+expectations. Net written premium of £18.4M for the month compares to a budget
+of £18.9M (£500k unfavourable). Year-to-date performance is £182.6M against
+a budget of £186.4M (YTD variance: -£3.8M, 2.0% unfavourable).
+
+The YTD unfavourable variance is partly attributable to the billing gap identified
+in the Q4 billing reconciliation, which is being actively investigated.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 2: BILLING GAP — Q4 RECONCILIATION
+
+Background:
+The Q4 billing run (processed October 2024) has identified a shortfall of
+approximately £2.1M against expected premium income across the Group Protection
+in-force book.
+
+Investigation findings:
+Following investigation by the Finance Technology team and IT, the billing gap has
+been traced primarily to the Q3 billing system migration completed in September 2024.
+During this migration, a data transfer issue resulted in duplicate-record suppression
+errors affecting 31 schemes. For these schemes, the billing engine generated invoices
+based on pre-migration member counts rather than the updated records.
+
+Estimated financial impact of the migration issue: £800,000 to £1,000,000.
+
+The Finance Technology team is working with IT to identify and correct the affected
+schemes. Manual billing adjustments are expected to recover the shortfall over the
+Q4 and Q1 billing cycles.
+
+The residual gap (approximately £1.1M to £1.3M) is being reviewed for other causes
+including data quality errors, scheme amendments, and billing timing differences.
+Further analysis is in progress and a full report will be provided to the CFO by
+30 November 2024.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 3: NEW BUSINESS
+
+New business written premium in October 2024 was £4.2M, in line with the monthly
+budget of £4.1M. Pipeline remains strong heading into Q4.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 4: CLAIMS
+
+Claims incurred for October 2024 were £11.8M, against a budget of £12.1M.
+Loss ratio for the month: 64.1% (budget: 64.0%). No material deviation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 5: ACTIONS AND ESCALATION
+
+The billing gap has been escalated to the Group Protection COO and CFO.
+Finance Technology and IT are leading the technical remediation.
+
+A full root-cause report will be presented to the CFO by 30 November 2024,
+with a recovery plan showing projected timeline for restoring the full £2.1M.
+
+Finance Business Partnering will provide a further update in the November
+month-end commentary.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Prepared by: Priya Sharma, Finance Business Partner — Group Protection
+Reviewed by: D. Fitzpatrick, Head of Finance — Insurance Operations
+Contact: p.sharma@metlifeuk.com

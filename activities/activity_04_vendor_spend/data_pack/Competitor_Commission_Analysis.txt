@@ -1,0 +1,129 @@
+CRI FINANCIAL ANALYSIS GROUP
+GROUP PROTECTION DISTRIBUTION COST BENCHMARKING REPORT 2024
+Reference: CRI-2024-GPC-UK | Issued: October 2024
+Prepared for: MetLife UK Distribution Strategy Team
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ABOUT THIS REPORT
+
+This report benchmarks total distribution and intermediary support costs across
+14 UK-based intermediated group protection and group risk insurers. Data was
+collected through a voluntary submissions process with participating carriers.
+All data has been anonymised and aggregated.
+
+Distribution costs covered: broker commission, support fund payments, marketing
+co-funding, dedicated account management, and broker training and development.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PANEL COMPOSITION
+
+14 participating insurers including:
+- 4 large composite insurers distributing pension, investment and protection products
+- 3 specialist group risk insurers
+- 4 intermediated group protection providers (protection only or predominantly)
+- 3 challengers/newer entrants distributing primarily through digital/panel platforms
+
+Combined gross written premium (all group protection lines): £4.2Bn
+Combined distribution cost (as above definition): £62.4M
+Average distribution cost as % of GWP: 1.49%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MARKET BENCHMARKS
+
+Distribution cost as % of gross written premium (all protection lines):
+
+Percentile    | % of GWP
+D1 (lowest)   | 0.82%
+D3            | 1.08%
+Median (D5)   | 1.42%
+D7            | 1.68%
+D9 (highest)  | 2.14%
+Market average| 1.49%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+METLIFE UK POSITIONING
+
+MetLife UK total distribution cost (2024):  £520,000
+MetLife UK gross written premium (2024):    £38,000,000 (estimated)
+MetLife UK distribution cost as % of GWP:  1.37%
+
+Benchmark positioning: Below market median (1.37% vs. 1.42% median)
+Percentile: Approximately D45 — below average relative to the peer panel.
+
+Conclusion: MetLife UK's overall distribution cost as a proportion of gross
+written premium is within the competitive range and below the market median.
+There is no evidence of above-market distribution spend relative to the
+14-insurer panel.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DISTRIBUTION COST TRENDS (2022–2024)
+
+                       | 2022 | 2023 | 2024
+-----------------------|------|------|------
+Market average         | 1.38%| 1.44%| 1.49%
+MetLife UK             | 1.21%| 1.29%| 1.37%
+MetLife UK vs. market  | -12% | -10% | -8%
+
+The market average distribution cost ratio has increased over three years,
+consistent with rising intermediary expectations and competitive pressure on
+support spend. MetLife UK has remained consistently below market average,
+though the gap has narrowed slightly.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INSURER COST PROFILES BY DISTRIBUTION MODEL
+
+Distribution Model          | Average Cost % GWP | Range
+----------------------------|--------------------|----------------
+Full-service composites     | 1.72%              | 1.48% – 2.14%
+Specialist group risk       | 1.31%              | 0.82% – 1.68%
+Protection-focused (panel)  | 1.44%              | 1.08% – 1.86%
+Digital/platform            | 1.08%              | 0.82% – 1.44%
+
+Note: Full-service composites operate broader broker relationships that span
+pension, investment and general insurance as well as protection, requiring
+larger support budgets to maintain intermediary preference across product lines.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LIMITATIONS AND METHODOLOGY NOTES
+
+1. Submissions were voluntary. Insurers with higher distribution costs may be
+   underrepresented in the panel.
+
+2. Distribution cost definitions vary across respondents. CRI has normalised
+   data where possible but some variation in scope remains.
+
+3. The panel includes both full-service and specialist intermediaries. Direct
+   comparisons between composite and specialist insurers should be made with
+   reference to the insurer type breakdown above.
+
+4. This report does not disaggregate distribution cost by broker tier, broker
+   type, or product class. Headline cost ratios may conceal significant variation
+   within an insurer's distribution mix.
+
+5. Commission rates and support fund levels are not separately reported.
+   This report covers total intermediary cost only.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RECOMMENDATIONS
+
+Based on the benchmarking data, MetLife UK's overall distribution cost is
+within a commercially sustainable range. No immediate action is recommended
+based on this analysis alone.
+
+Insurers seeking to optimise distribution spend are advised to review cost
+allocation by broker tier and by productive yield (new business per £ of support),
+rather than focusing solely on the aggregate cost ratio. This level of analysis
+is not covered by this benchmarking report and would require internal modelling.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CRI Financial Analysis Group | cri-analysis.co.uk
+© 2024 CRI Financial Analysis Group Ltd. All rights reserved.

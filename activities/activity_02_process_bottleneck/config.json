@@ -1,44 +1,44 @@
 {
   "id": "activity_02",
-  "slug": "process-bottleneck",
-  "title": "The Process Bottleneck Hunt",
-  "subtitle": "Order fulfilment fell from 4 days to 11. Where is the time going?",
-  "domain": "Operations",
+  "slug": "account-renewal",
+  "title": "The Renewal at Risk",
+  "subtitle": "The relationship manager says the account is fine. The data may disagree.",
+  "domain": "Account Management",
   "duration_minutes": 35,
   "ai_tool": "Claude, Copilot, ChatGPT, etc.",
   "difficulty": "Medium",
   "phases": 5,
   "data_files": [
     {
-      "filename": "Order_Lifecycle_Log.xlsx",
-      "display_name": "Order Lifecycle Log",
+      "filename": "Scheme_Claims_Experience.csv",
+      "display_name": "Scheme Claims Experience",
       "type": "excel",
       "role": "primary_data"
     },
     {
-      "filename": "Warehouse_Shift_Report.xlsx",
-      "display_name": "Warehouse Shift Report",
-      "type": "excel",
+      "filename": "Renewal_Pricing_Proposal.txt",
+      "display_name": "Renewal Pricing Proposal",
+      "type": "docx",
       "role": "supporting_source"
     },
     {
-      "filename": "Ops_Director_Memo.docx",
-      "display_name": "Ops Director Memo",
+      "filename": "Relationship_Manager_Call_Notes.txt",
+      "display_name": "Relationship Manager Call Notes",
       "type": "docx",
       "role": "distractor"
     },
     {
-      "filename": "Carrier_SLA_Summary.docx",
-      "display_name": "Carrier SLA Summary",
+      "filename": "Market_Comparison_Brief.txt",
+      "display_name": "Market Comparison Brief",
       "type": "docx",
-      "role": "supporting_source"
+      "role": "distractor"
     }
   ],
   "learning_objectives": [
-    "Use AI to decompose end-to-end process time into stage-level contributions",
-    "Detect hidden wait states and handoff delays in operational data",
-    "Distinguish systemic bottlenecks from one-off exceptions",
-    "Quantify the cost of delay and prioritise fixes by impact"
+    "Separate relationship-based assessment from data-based evidence",
+    "Identify concentration risk within aggregated claims data",
+    "Evaluate whether a pricing proposal reflects the actual risk profile",
+    "Spot when a benchmark comparison uses a non-comparable reference population"
   ],
-  "deliverable": "Bottleneck analysis with root-cause map and prioritised fix list"
+  "deliverable": "One-page account health assessment: finding, evidence, so what, recommendation"
 }

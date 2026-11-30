@@ -15,7 +15,7 @@ export async function generateStaticParams() {
   return activities.map((a) => ({ slug: a.config.slug }));
 }
 
-const basePath = process.env.NODE_ENV === "production" ? "/AIforResearch" : "";
+const basePath = process.env.NODE_ENV === "production" ? "/GenpactAIResearch" : "";
 
 export default async function ActivityPage({
   params,

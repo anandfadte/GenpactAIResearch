@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warm-Up 1: Approve or Hold? — Executive AI Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES
+═══════════════════════════════════════════ */
+:root {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --surface-alt: #f0ede8;
+  --surface-alt2: #e8e4dd;
+  --border: #d4cec5;
+  --border-soft: #e4e0d9;
+  --text: #0f0f0e;
+  --text-secondary: #2d2b28;
+  --muted: #5c5852;
+  --accent: #c8681a;
+  --accent-hover: #a8540f;
+  --accent-soft: rgba(200, 104, 26, 0.10);
+  --accent-bright: #e07820;
+  --green: #0a7c4e;
+  --green-soft: rgba(10, 124, 78, 0.10);
+  --red: #c0352a;
+  --red-soft: rgba(192, 53, 42, 0.10);
+  --brief-bg: #fdf8f0;
+  --brief-border: #c8681a;
+  --trace-bg: #0f0e0d;
+  --trace-text: #e8e4dc;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.06);
+}
+html.dark {
+  --bg: #0b0d0f;
+  --surface: #131519;
+  --surface-alt: #1a1d22;
+  --surface-alt2: #21252c;
+  --border: #2e3340;
+  --border-soft: #242830;
+  --text: #f0ede8;
+  --text-secondary: #d0ccc4;
+  --muted: #8a8a8a;
+  --accent: #e8902a;
+  --accent-hover: #d07820;
+  --accent-soft: rgba(232, 144, 42, 0.12);
+  --accent-bright: #f0a030;
+  --green: #2ecc8a;
+  --green-soft: rgba(46, 204, 138, 0.12);
+  --red: #f07070;
+  --red-soft: rgba(240, 112, 112, 0.12);
+  --brief-bg: #1c1810;
+  --brief-border: #e8902a;
+  --trace-bg: #09090b;
+  --trace-text: #e0dbd2;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.65;
+  transition: background 0.25s, color 0.25s;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.back-link:hover { color: var(--accent); }
+.topbar-sep { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+.topbar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+.pill {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+  min-width: 3.5ch;
+  text-align: right;
+  transition: color 0.3s;
+  letter-spacing: 0.03em;
+}
+.timer.done { color: var(--muted); }
+.timer.urgent { color: var(--red); }
+.theme-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.02em;
+}
+.theme-btn:hover { background: var(--border); color: var(--text); }
+
+/* ═══════════════════════════════════════════
+   CONTAINER
+═══════════════════════════════════════════ */
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.5rem 1.75rem 5rem;
+}
+
+/* ═══════════════════════════════════════════
+   ONBOARDING
+═══════════════════════════════════════════ */
+.onboarding {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.onboarding-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.onboarding-heading {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.onboarding-intro {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+  line-height: 1.7;
+  max-width: 700px;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 640px) { .steps-grid { grid-template-columns: 1fr; } }
+.step-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.step-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ═══════════════════════════════════════════
+   PROPOSAL CARD
+═══════════════════════════════════════════ */
+.proposal-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+/* Context strip */
+.context-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.75rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.context-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.stake-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* Situation */
+.situation {
+  padding: 1.5rem 1.75rem;
+  font-size: 15px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-soft);
+  line-height: 1.75;
+}
+
+/* AI Brief */
+.ai-brief {
+  margin: 1.5rem 1.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--brief-border);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+.ai-brief-header {
+  background: var(--accent-soft);
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--accent-soft);
+}
+.ai-brief-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.ai-brief-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.ai-brief-body {
+  background: var(--brief-bg);
+  padding: 1.5rem 1.25rem;
+}
+.ai-headline {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 600px) { .metrics-grid { grid-template-columns: 1fr; } }
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 1rem 1.125rem;
+  box-shadow: var(--shadow-sm);
+}
+.metric-k {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.metric-v {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+.metric-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.ai-summary {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-style: italic;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.875rem;
+}
+
+/* Trace Button */
+.trace-btn-wrap { padding: 0 1.75rem 1.25rem; }
+.trace-btn {
+  width: 100%;
+  background: transparent;
+  border: 2px dashed var(--accent);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  text-align: center;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.trace-btn:hover { background: var(--accent-soft); transform: translateY(-1px); }
+.trace-btn:active { transform: translateY(0); }
+.trace-btn.revealed {
+  border-style: solid;
+  border-width: 1px;
+  background: var(--accent-soft);
+  cursor: default;
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════
+   TRACE TABLE — IMPROVED
+═══════════════════════════════════════════ */
+.trace-container {
+  margin: 0 1.75rem 1.25rem;
+  background: var(--trace-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.trace-header {
+  padding: 1.125rem 1.5rem 0.875rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.trace-header-left { flex: 1; min-width: 0; }
+.trace-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.trace-subtitle {
+  font-size: 13px;
+  color: rgba(240,235,224,0.55);
+  line-height: 1.5;
+}
+.trace-table-wrap {
+  overflow: hidden;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  color: var(--trace-text);
+  table-layout: fixed;
+}
+thead tr {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+th {
+  text-align: left;
+  padding: 0.875rem 1.25rem;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(240,235,224,0.5);
+  word-break: break-word;
+}
+th:first-child { width: 20%; }
+th:last-child { width: 28%; }
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.045);
+  transition: background 0.1s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: rgba(255,255,255,0.018); }
+tbody tr:hover { background: rgba(255,255,255,0.045); }
+td {
+  padding: 0.875rem 1.25rem;
+  vertical-align: top;
+  line-height: 1.6;
+  font-size: 13.5px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+td:first-child {
+  font-weight: 700;
+  color: rgba(240,235,224,0.95);
+  font-size: 13px;
+}
+td:not(:first-child) {
+  color: rgba(240,235,224,0.75);
+}
+td:last-child {
+  color: rgba(240,235,224,0.55);
+  font-size: 12.5px;
+  font-style: italic;
+}
+.trace-note {
+  margin: 0;
+  padding: 0.875rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: rgba(232, 144, 42, 0.07);
+  font-size: 12.5px;
+  color: rgba(232, 144, 42, 0.85);
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.trace-note::before {
+  content: '◆';
+  font-size: 8px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 3 LOCKED
+═══════════════════════════════════════════ */
+.decision-locked {
+  margin: 0 1.75rem 1.75rem;
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  opacity: 0.65;
+}
+.lock-icon { font-size: 28px; line-height: 1; filter: grayscale(1); }
+.lock-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lock-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* ═══════════════════════════════════════════
+   DECISION SECTION
+═══════════════════════════════════════════ */
+.decision-section {
+  padding: 1.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+.decision-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.decision-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+.decision-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.decision-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
+}
+@media (max-width: 520px) { .decision-choices { grid-template-columns: 1fr; } }
+.choice-card {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.1s;
+  user-select: none;
+}
+.choice-card:hover {
+  background: var(--surface-alt);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.choice-card:active { transform: translateY(0); }
+.choice-card.selected-approve {
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: 0 0 0 1px var(--green), 0 4px 12px rgba(46,204,138,0.12);
+}
+.choice-card.selected-hold {
+  border-color: var(--red);
+  background: var(--red-soft);
+  box-shadow: 0 0 0 1px var(--red), 0 4px 12px rgba(240,112,112,0.12);
+}
+.choice-icon { font-size: 18px; margin-bottom: 0.5rem; line-height: 1; }
+.choice-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.choice-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* Reasons panel */
+.reasons-panel {
+  margin-bottom: 1.125rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.reasons-header {
+  padding: 0.75rem 1.125rem;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.reasons-header-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.reasons-header-dot.green { background: var(--green); }
+.reasons-header-dot.red { background: var(--red); }
+.reasons-header-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.reasons-list { padding: 0.5rem 0.875rem 0.75rem; }
+.reason-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 0.375rem;
+  transition: background 0.1s, border-color 0.1s;
+  user-select: none;
+}
+.reason-option:last-child { margin-bottom: 0; }
+.reason-option:hover { background: var(--surface); border-color: var(--border-soft); }
+.reason-option.selected-green { background: var(--green-soft); border-color: var(--green); }
+.reason-option.selected-amber { background: var(--accent-soft); border-color: var(--accent); }
+.reason-radio {
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: border-color 0.1s, background 0.1s;
+  position: relative;
+}
+.reason-radio::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.reason-option.selected-green .reason-radio { border-color: var(--green); background: var(--green); }
+.reason-option.selected-amber .reason-radio { border-color: var(--accent); background: var(--accent); }
+.reason-option.selected-green .reason-radio::after,
+.reason-option.selected-amber .reason-radio::after { transform: translate(-50%,-50%) scale(1); }
+.reason-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+/* Confirm Button */
+.confirm-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(200,104,26,0.3);
+}
+.confirm-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(200,104,26,0.35);
+}
+.confirm-btn:active:not(:disabled) { transform: translateY(0); }
+.confirm-btn:disabled { opacity: 0.3; cursor: not-allowed; box-shadow: none; }
+
+/* ═══════════════════════════════════════════
+   VERDICT
+═══════════════════════════════════════════ */
+.verdict-wrap { margin: 1.75rem; }
+.verdict-card {
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1.5px solid;
+  box-shadow: var(--shadow-md);
+}
+.verdict-card.ok { border-color: var(--green); background: var(--green-soft); }
+.verdict-card.bad { border-color: var(--red); background: var(--red-soft); }
+.verdict-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.verdict-card.ok .verdict-tag { color: var(--green); background: var(--green-soft); border: 1px solid var(--green); }
+.verdict-card.bad .verdict-tag { color: var(--red); background: var(--red-soft); border: 1px solid var(--red); }
+.verdict-headline {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.verdict-card.ok .verdict-headline { color: var(--green); }
+.verdict-card.bad .verdict-headline { color: var(--red); }
+.verdict-explanation {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+.prompt-tip {
+  background: var(--trace-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.125rem;
+  margin-bottom: 1.25rem;
+}
+.prompt-tip-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.prompt-tip-text {
+  font-size: 13px;
+  color: var(--trace-text);
+  line-height: 1.65;
+  opacity: 0.85;
+}
+.next-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(200,104,26,0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.next-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.retry-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+.retry-btn:hover { background: var(--surface-alt); color: var(--text); transform: translateY(-1px); }
+.scenario-counter {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════
+   SCORECARD
+═══════════════════════════════════════════ */
+.scorecard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.scorecard-header {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 2rem 1.5rem;
+}
+.sc-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.sc-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.03em;
+}
+.sc-subtitle { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.sc-body { padding: 2rem; }
+.sc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+@media (max-width: 580px) { .sc-stats { grid-template-columns: 1fr; } }
+.sc-stat {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.sc-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.sc-stat.green::before { background: var(--green); }
+.sc-stat.amber::before { background: var(--accent); }
+.sc-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sc-stat-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.sc-stat.green .sc-stat-value { color: var(--green); }
+.sc-stat.amber .sc-stat-value { color: var(--accent); }
+.habits-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.habit-card {
+  border-left: 4px solid var(--accent);
+  background: var(--brief-bg);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.875rem;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  box-shadow: var(--shadow-sm);
+}
+.habit-card strong { color: var(--text); font-weight: 800; }
+.sc-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-soft);
+  flex-wrap: wrap;
+}
+.reset-btn {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+.reset-btn:hover { background: var(--border); transform: translateY(-1px); }
+.warmup2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0.75rem 1.5rem;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(200,104,26,0.28);
+}
+.warmup2-link:hover { background: var(--accent-hover); transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="/" class="back-link">← Warm-Ups</a>
+    <div class="topbar-sep"></div>
+    <span class="topbar-title">Sign Off or Send Back?</span>
+  </div>
+  <div class="topbar-right">
+    <span class="timer" id="timer">04:00</span>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
+  </div>
+</div>
+
+<div class="container" id="app"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// PROPOSALS DATA
+// ═══════════════════════════════════════════
+var PROPOSALS = [
+  {
+    id: "mix",
+    context: "Technology Rollout Decision · Customer Support Hubs",
+    stake: "$280K Budget Request",
+    stakeK: 280,
+    situation: "Your team tested an AI reply assistant for 90 days to answer incoming customer emails faster. Some pilot metrics look encouraging, yet leadership needs a hard-nosed commercial check before approving $280,000 to roll it out across three more offices.",
+    headline: "AI Support Assistant Cut Average Reply Time 36% — Approve $280K Rollout",
+    metrics: [
+      { k: "Before AI Trial", v: "14.2 min", sub: "Average time to close a request" },
+      { k: "During AI Trial", v: "9.1 min (−36%)", sub: "Reported average across all requests" },
+      { k: "Projected Yearly Savings", v: "$420,000 / yr", sub: "Based on time saved per reply" }
+    ],
+    recommendation: "AI Proposal Summary: Reply speed jumped 36% while customer satisfaction held steady. Recommend approving $280K to scale across three more support hubs.",
+    traceSubtitle: "Compare all 7 operational metrics from the 90-day pilot log and monthly finance ledger:",
+    traceCols: ["Operational Parameter", "90 Days Before Trial", "During 90-Day Trial", "Notes from System Log"],
+    traceRows: [
+      ["Total Monthly Tickets Logged", "10,000 / mo", "11,800 / mo (+18%)", "Inbound customer demand was flat; logging system assigns a new Ticket ID whenever a customer re-opens an issue"],
+      ["Simple Requests (status checks, password resets)", "6,200 / mo · 8.0 min avg", "6,200 / mo · 3.8 min avg (AI)", "Solved on first reply: 71% · Customer wrote back within 24h: 29% (was 6% pre-trial)"],
+      ["Complex Requests (billing disputes, exceptions)", "3,800 / mo · 18.1 min avg", "3,800 / mo · 21.4 min avg (Staff)", "Customer satisfaction on complex cases: 4.3 / 5.0 (unchanged vs. pre-trial)"],
+      ["Pilot Satisfaction Score (Simple Replies)", "4.3 / 5.0", "4.2 / 5.0", "Customers liked fast responses when their issue was resolved on the first try"],
+      ["Support Team Staffing", "45 agents", "44 agents", "1 natural departure not replaced; no layoffs"],
+      ["Monthly Staff Overtime Hours", "120 hrs / mo", "195 hrs / mo", "Used to handle escalated follow-ups and peak evening queues"],
+      ["Monthly Cost (Payroll + AI Software)", "$210,000 / mo payroll", "$206,500 payroll + $8,500 AI fee", "Total monthly run-rate: $210,000 before → $215,000 during trial"]
+    ],
+    traceNote: "System Note: The AI assistant handled simple inquiries only; any follow-up email from the same customer opened a new Ticket ID in the counter.",
+    approveLabel: "Approve $280K Rollout",
+    approveDesc: "A 36% speed gain, 4.2/5 rating, and 1 fewer staff member show the pilot is ready to scale.",
+    approveReasons: [
+      { text: "The 36% speed gain and steady 4.2/5 satisfaction score show the AI is delivering clear, measurable value", correct: false },
+      { text: "One fewer headcount means payroll savings offset the AI licence fee — the numbers net out positively", correct: false },
+      { text: "With inbound demand flat and satisfaction holding, scaling to three hubs is the logical next step", correct: false }
+    ],
+    holdLabel: "Hold Funding & Reject Scaling Now",
+    holdDesc: "The data shows mixed signals — hold the $280K rollout until the underlying numbers reconcile.",
+    holdReasons: [
+      { text: "Repeat contacts (29% on AI) inflated ticket volume as 'new solved tickets', overtime rose, and total monthly cost went UP ($210K → $215K)", correct: true },
+      { text: "Customer satisfaction collapsed completely across both simple and complex requests", correct: false },
+      { text: "The trial mixed up foreign currencies when estimating payroll costs", correct: false }
+    ],
+    correctDecision: "hold",
+    verdictSuccess: "Sound executive judgment — you held back $280K until real economics are fixed.",
+    verdictFail: "Trap hit — positive-looking pilot ratings masked rising total monthly spend ($210K → $215K).",
+    explanation: "Look at the balanced picture: the AI wasn't useless (4.2/5 rating on solved simple cases, payroll dipped $3.5K/mo). Yet scaling $280K right now fails the commercial test: 29% repeat contacts (~1,800/mo) re-opened as new fast Ticket IDs, human complex time crept up (18.1 → 21.4 min), overtime rose (120 → 195 hrs), and adding the $8.5K/mo AI fee raised total spend from $210K to $215K/mo instead of saving $420K/yr.",
+    promptTip: "Exclude re-opened repeat contacts within 24 hours, compare total monthly payroll + licence cost before vs. during trial, and test whether $420K/yr savings actually exist in cash."
+  },
+  {
+    id: "sample",
+    context: "Client Relationship Review · Account Leadership",
+    stake: "$350K Fee Rebate Ask",
+    stakeK: 350,
+    situation: "An AI summary of quarterly client survey scores warns that a key $8M client account is deeply unhappy and recommends offering a $350,000 goodwill fee discount right away to protect the renewal.",
+    headline: "Client Satisfaction Dropped 22% — Approve $350K Fee Discount to Keep Account",
+    metrics: [
+      { k: "Last Quarter Score", v: "8.4 / 10", sub: "Client satisfaction rating" },
+      { k: "This Quarter Score", v: "6.5 / 10 (−22%)", sub: "Reported account average" },
+      { k: "Proposed Discount", v: "$350,000", sub: "One-time fee rebate" }
+    ],
+    recommendation: "AI Proposal Summary: Satisfaction fell sharply across the account. Offering an immediate $350K discount is advised before renewal talks start.",
+    traceSubtitle: "Review the service-by-service survey counts, contract sizes, and delivery performance:",
+    traceCols: ["Service Team", "Annual Contract Size", "Survey Replies Received", "Score (Q1 → Q2)", "On-Time Delivery & Operational Notes"],
+    traceRows: [
+      ["Core Finance Processing", "$4.8M / yr (60%)", "41 of 50 contacts (82%)", "8.5 → 8.4", "97% on-time · Zero escalations"],
+      ["Customer Support Desk", "$2.7M / yr (34%)", "28 of 36 contacts (78%)", "8.3 → 8.3", "96% on-time · Positive QBR feedback"],
+      ["Monthly Custom Reports", "$0.5M / yr (6%)", "2 of 25 contacts (8%)", "8.4 → 3.0", "95% on-time · 2 manual dashboard delays in May"],
+      ["Blended Calculation Method", "All 3 teams combined", "71 total replies across account", "Unweighted mean: 6.57", "Equal 1/3 weight applied to each team score regardless of contract value or reply count"]
+    ],
+    traceNote: "Note: All three teams met contractual on-time delivery targets (95%–97%) throughout the quarter.",
+    approveLabel: "Approve $350K Fee Discount",
+    approveDesc: "A 22% satisfaction drop is too risky — offer the $350K rebate immediately.",
+    approveReasons: [
+      { text: "A 22% account-wide drop is a critical warning signal — acting fast before renewal protects the $8M relationship", correct: false },
+      { text: "The discount is small relative to the contract value and shows responsiveness to client feedback", correct: false },
+      { text: "The AI flagged an urgent risk and the survey data confirms the account is unhappy across the board", correct: false }
+    ],
+    holdLabel: "Hold Discount & Target the Real Issue",
+    holdDesc: "Examine which team dropped and how many people actually replied before conceding $350K.",
+    holdReasons: [
+      { text: "An unweighted average let just 2 survey replies in a tiny 6% reporting team create a false account-wide crisis", correct: true },
+      { text: "Core Finance and Support teams missed their delivery deadlines across the board", correct: false },
+      { text: "The survey numbers were copied from a different client account", correct: false }
+    ],
+    correctDecision: "hold",
+    verdictSuccess: "Great call — you protected $350K in margin instead of reacting to 2 noisy survey replies.",
+    verdictFail: "Trap hit — you gave away $350K when 94% of the client's teams rated delivery 8.3–8.4 out of 10.",
+    explanation: "Never treat an unweighted average as the truth. Two unhappy replies out of 25 contacts in a small reporting group (6% of contract value) pulled the unweighted average to 6.57, even though the revenue-weighted score is ~8.0 and core delivery stayed at 96–97%.",
+    promptTip: "Show the score and number of survey replies for each service team separately, weighted by contract value."
+  },
+  {
+    id: "valid",
+    context: "Supplier Cost Review · Claims Processing",
+    stake: "$320K Billing Audit",
+    stakeK: 320,
+    situation: "Not every AI report is wrong. Here, an AI invoice check flagged that an external supplier's processing cost per insurance claim jumped 14% last quarter and recommends pausing automatic payments to audit their bills.",
+    headline: "Cost Per Claim Jumped 14% Under Same Workload — Pause Auto-Pay & Audit Bills",
+    metrics: [
+      { k: "Jan–Mar Cost / Claim", v: "$18.20", sub: "Baseline contract rate" },
+      { k: "Apr–Jun Cost / Claim", v: "$20.75 (+14.0%)", sub: "Billed average" },
+      { k: "Extra Spend at Stake", v: "$320,000 / yr", sub: "Estimated overbilling" }
+    ],
+    recommendation: "AI Proposal Summary: Claim volume and complexity stayed unchanged while cost per claim rose $2.55. Recommend holding auto-payment and auditing invoices.",
+    traceSubtitle: "Compare all 5 underlying billing and workload checks from Jan–Mar vs. Apr–Jun:",
+    traceCols: ["Verification Parameter", "Jan–Mar Baseline", "Apr–Jun Actual", "Supporting Detail"],
+    traceRows: [
+      ["Total Claims Processed", "24,100 claims", "23,980 claims (−0.5%)", "Monthly claim throughput remained flat"],
+      ["Claim Difficulty Mix", "62% simple / 38% complex", "62% simple / 38% complex", "No shift toward higher-cost complex claims"],
+      ["Currency & Billing Units", "USD · per processed claim", "USD · per processed claim", "All invoices issued in US Dollars"],
+      ["Annual Contract Inflation Clause", "Scheduled CPI cap: +2.0%", "Applied +2.0% ($0.36/claim)", "Accounts for $0.36 of the $2.55 increase"],
+      ["Sampled Monthly Invoices (3 of 3)", "Base fee only", "Includes new 'Priority Handling' line ($2.19/claim)", "Not listed in signed contract rate schedule"]
+    ],
+    traceNote: "Note: Contract allows a +2.0% ($0.36) annual adjustment; the remaining $2.19/claim comes from an unlisted surcharge.",
+    approveLabel: "Approve Billing Audit",
+    approveDesc: "The data checks out cleanly — pause automatic payments and challenge the unapproved surcharge.",
+    approveReasons: [
+      { text: "Volume, difficulty mix, and currency all matched — only an unlisted $2.19/claim surcharge on actual invoices explains the remaining gap beyond the 2% inflation cap", correct: true },
+      { text: "A 14% cost increase is within typical annual market variation for outsourced claims services", correct: false },
+      { text: "The supplier has a good track record so the increase is likely a one-time operational adjustment that will normalise", correct: false }
+    ],
+    holdLabel: "Hold & Dismiss Report",
+    holdDesc: "Assume the 14% cost jump is a normal data error and keep paying the supplier as-is.",
+    holdReasons: [
+      { text: "AI cost-analysis tools frequently flag routine inflation as anomalies — this is likely a false positive", correct: false },
+      { text: "Pausing auto-pay risks damaging the supplier relationship before the facts are confirmed", correct: false },
+      { text: "The 14% increase could reflect legitimate new service requirements agreed verbally with the team", correct: false }
+    ],
+    correctDecision: "approve",
+    verdictSuccess: "Excellent balance — good skepticism verifies facts rather than rejecting valid findings. You approved a real $320K recovery audit.",
+    verdictFail: "Missed opportunity — volume, complexity mix, and currency matched, and real invoices showed an unlisted $2.19/claim surcharge beyond the 2% inflation cap.",
+    explanation: "Unlike Proposals 1 and 2, this analysis held up across workload volume, difficulty mix, currency, and inflation benchmarks — and pointed directly to an uncontracted surcharge on actual invoices.",
+    promptTip: "Verify the underlying parameters for 15 seconds — hold back weak proposals, and act decisively when real evidence holds up."
+  }
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+var state = newState();
+function newState() {
+  return {
+    round: 0,
+    rounds: PROPOSALS.map(function() {
+      return { inspected: false, chosen: null, approveReasonIdx: null, holdReasonIdx: null, confirmed: false };
+    }),
+    timerLeft: 240,
+    timerInterval: null,
+    showScorecard: false
+  };
+}
+function resetAll() {
+  clearInterval(state.timerInterval);
+  state = newState();
+  startTimer();
+  render();
+}
+
+// ═══════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════
+function fmt(s) {
+  return String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+}
+function startTimer() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(function() {
+    if (state.timerLeft > 0) { state.timerLeft--; syncTimer(); }
+    else { clearInterval(state.timerInterval); syncTimer(); }
+  }, 1000);
+}
+function syncTimer() {
+  var el = document.getElementById('timer');
+  if (!el) return;
+  if (state.showScorecard) { el.textContent = ''; el.className = 'timer done'; return; }
+  el.textContent = fmt(state.timerLeft);
+  el.className = state.timerLeft === 0 ? 'timer done' : (state.timerLeft <= 30 ? 'timer urgent' : 'timer');
+}
+function syncPill() { /* pill removed from top bar */ }
+
+// ═══════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════
+function toggleTheme() {
+  var html = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  if (html.classList.contains('dark')) {
+    html.classList.remove('dark');
+    btn.textContent = 'Dark Mode';
+  } else {
+    html.classList.add('dark');
+    btn.textContent = 'Light Mode';
+  }
+}
+
+// ═══════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════
+function revealTrace(i) {
+  state.rounds[i].inspected = true;
+  patchRound(i);
+}
+function selectChoice(i, choice) {
+  if (state.rounds[i].confirmed) return;
+  state.rounds[i].chosen = choice;
+  if (choice === 'approve') state.rounds[i].holdReasonIdx = null;
+  if (choice === 'hold') state.rounds[i].approveReasonIdx = null;
+  patchRound(i);
+}
+function selectApproveReason(i, idx) {
+  if (state.rounds[i].confirmed) return;
+  state.rounds[i].approveReasonIdx = idx;
+  patchRound(i);
+}
+function selectHoldReason(i, idx) {
+  if (state.rounds[i].confirmed) return;
+  state.rounds[i].holdReasonIdx = idx;
+  patchRound(i);
+}
+function confirmDecision(i) {
+  var r = state.rounds[i];
+  var p = PROPOSALS[i];
+  if (!r.chosen) return;
+  if (r.chosen === 'approve' && p.approveReasons.length > 0 && r.approveReasonIdx === null) return;
+  if (r.chosen === 'hold' && p.holdReasons.length > 0 && r.holdReasonIdx === null) return;
+  r.confirmed = true;
+  patchRound(i);
+}
+function retryRound(i) {
+  state.rounds[i] = { inspected: false, chosen: null, approveReasonIdx: null, holdReasonIdx: null, confirmed: false };
+  patchRound(i);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function advance() {
+  if (state.round < PROPOSALS.length - 1) {
+    state.round++;
+    syncPill();
+    render();
+  } else {
+    state.showScorecard = true;
+    clearInterval(state.timerInterval);
+    syncPill();
+    syncTimer();
+    render();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+// HTML HELPERS
+// ═══════════════════════════════════════════
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+function buildReasonsList(i, reasons, selectedIdx, fnName, dotColor, label) {
+  if (!reasons || reasons.length === 0) return '';
+  var selClass = dotColor === 'green' ? 'selected-green' : 'selected-amber';
+  var items = reasons.map(function(reason, idx) {
+    var sel = selectedIdx === idx ? (' ' + selClass) : '';
+    return '<div class="reason-option' + sel + '" onclick="' + fnName + '(' + i + ',' + idx + ')">'
+      + '<div class="reason-radio"></div>'
+      + '<div class="reason-text">' + esc(reason.text) + '</div>'
+      + '</div>';
+  }).join('');
+  return '<div class="reasons-panel">'
+    + '<div class="reasons-header">'
+      + '<div class="reasons-header-dot ' + dotColor + '"></div>'
+      + '<div class="reasons-header-label">' + esc(label) + '</div>'
+    + '</div>'
+    + '<div class="reasons-list">' + items + '</div>'
+    + '</div>';
+}
+
+// ═══════════════════════════════════════════
+// BUILD HTML
+// ═══════════════════════════════════════════
+function buildOnboarding() {
+  return '<div class="onboarding">'
+    + '<div class="onboarding-eyebrow">Executive AI Training · 4-Minute Warm-Up</div>'
+    + '<div class="onboarding-heading">How This Activity Works</div>'
+    + '<p class="onboarding-intro">An AI assistant has prepared <strong>3 business scenarios</strong> for your sign-off. Some headline metrics look positive — others hide costly flaws. Work through each scenario below, inspect the raw data, and make the call.</p>'
+    + '<div class="steps-grid">'
+    + '<div class="step-card"><div class="step-num">1</div><div class="step-label">Read the Proposal</div><div class="step-desc">Review the headline numbers and what funding or action the AI is recommending.</div></div>'
+    + '<div class="step-card"><div class="step-num">2</div><div class="step-label">Inspect the Raw Data</div><div class="step-desc">Click the button to examine the full set of operational and cost parameters.</div></div>'
+    + '<div class="step-card"><div class="step-num">3</div><div class="step-label">Approve or Hold</div><div class="step-desc">Unlocks after Step 2. Approve if the numbers hold — or hold funding and say why.</div></div>'
+    + '</div></div>';
+}
+
+function buildProposal(i) {
+  var p = PROPOSALS[i];
+  var r = state.rounds[i];
+
+  var metricsHtml = p.metrics.map(function(m) {
+    return '<div class="metric-card">'
+      + '<div class="metric-k">' + esc(m.k) + '</div>'
+      + '<div class="metric-v">' + esc(m.v) + '</div>'
+      + '<div class="metric-sub">' + esc(m.sub) + '</div>'
+      + '</div>';
+  }).join('');
+
+  var thHtml = p.traceCols.map(function(c) { return '<th>' + esc(c) + '</th>'; }).join('');
+  var tbHtml = p.traceRows.map(function(row) {
+    return '<tr>' + row.map(function(cell) { return '<td>' + esc(cell) + '</td>'; }).join('') + '</tr>';
+  }).join('');
+
+  var traceHtml = r.inspected
+    ? '<div class="trace-container">'
+        + '<div class="trace-header">'
+          + '<div class="trace-header-left">'
+            + '<div class="trace-title">Raw Operational &amp; Financial Parameters</div>'
+            + '<div class="trace-subtitle">' + esc(p.traceSubtitle) + '</div>'
+          + '</div>'
+        + '</div>'
+        + '<div class="trace-table-wrap"><table><thead><tr>' + thHtml + '</tr></thead><tbody>' + tbHtml + '</tbody></table></div>'
+        + '<div class="trace-note">' + esc(p.traceNote) + '</div>'
+      + '</div>'
+    : '';
+
+  var traceBtnHtml = r.inspected
+    ? '<div class="trace-btn-wrap"><button class="trace-btn revealed">✓&nbsp;&nbsp;Underlying Parameters Revealed</button></div>'
+    : '<div class="trace-btn-wrap"><button class="trace-btn" onclick="revealTrace(' + i + ')">&#128269;&nbsp;&nbsp;Step 2: Inspect the Underlying Parameters (15 sec)</button></div>';
+
+  var bottomHtml;
+  if (r.confirmed) {
+    var isCorrect = r.chosen === p.correctDecision;
+    if (isCorrect) {
+      if (r.chosen === 'approve' && p.approveReasons.length > 0) {
+        isCorrect = r.approveReasonIdx !== null && p.approveReasons[r.approveReasonIdx].correct;
+      } else if (r.chosen === 'hold' && p.holdReasons.length > 0) {
+        isCorrect = r.holdReasonIdx !== null && p.holdReasons[r.holdReasonIdx].correct;
+      }
+    }
+    var vClass  = isCorrect ? 'verdict-card ok' : 'verdict-card bad';
+    var vTag    = isCorrect ? '✓ Sound Decision' : '✗ Missed Signal';
+    var vHead   = isCorrect ? p.verdictSuccess : p.verdictFail;
+    var nextLbl = (i === PROPOSALS.length - 1) ? 'See Final Scorecard' : 'Next Scenario';
+
+    bottomHtml = '<div class="verdict-wrap"><div class="' + vClass + '">'
+      + '<div class="verdict-tag">' + vTag + '</div>'
+      + '<div class="verdict-headline">' + esc(vHead) + '</div>'
+      + '<div class="verdict-explanation">' + esc(p.explanation) + '</div>'
+      + '<div class="prompt-tip"><div class="prompt-tip-label">What to ask AI next time:</div><div class="prompt-tip-text">' + esc(p.promptTip) + '</div></div>'
+      + '<div style="display:flex;gap:0.75rem;flex-wrap:wrap;">'
+        + '<button class="next-btn" onclick="advance()">' + nextLbl + ' →</button>'
+        + '<button class="retry-btn" onclick="retryRound(' + i + ')">↺ Try Again</button>'
+      + '</div>'
+      + '</div></div>';
+
+  } else if (!r.inspected) {
+    bottomHtml = '<div class="decision-locked">'
+      + '<div class="lock-icon">🔒</div>'
+      + '<div class="lock-eyebrow">Step 3 · Decision Locked</div>'
+      + '<div class="lock-text">Review the underlying data first — click <strong>Step 2</strong> above to unlock your decision options.</div>'
+      + '</div>';
+
+  } else {
+    var approveClass = 'choice-card' + (r.chosen === 'approve' ? ' selected-approve' : '');
+    var holdClass    = 'choice-card' + (r.chosen === 'hold'    ? ' selected-hold'    : '');
+
+    var reasonsHtml = '';
+    if (r.chosen === 'approve') {
+      reasonsHtml = buildReasonsList(i, p.approveReasons, r.approveReasonIdx, 'selectApproveReason', 'green', 'Primary reason to approve:');
+    } else if (r.chosen === 'hold') {
+      reasonsHtml = buildReasonsList(i, p.holdReasons, r.holdReasonIdx, 'selectHoldReason', 'red', 'Primary reason to hold:');
+    }
+
+    var isValid = r.chosen === 'approve'
+        ? (p.approveReasons.length === 0 || r.approveReasonIdx !== null)
+        : r.chosen === 'hold'
+          ? (p.holdReasons.length === 0 || r.holdReasonIdx !== null)
+          : false;
+
+    bottomHtml = '<div class="decision-section">'
+      + '<div class="decision-eyebrow">'
+        + '<div class="decision-step-badge">3</div>'
+        + '<div class="decision-title">What is your executive decision?</div>'
+      + '</div>'
+      + '<div class="decision-choices">'
+        + '<div class="' + approveClass + '" onclick="selectChoice(' + i + ',\'approve\')">'
+          + '<div class="choice-icon">✅</div>'
+          + '<div class="choice-label">' + esc(p.approveLabel) + '</div>'
+          + '<div class="choice-desc">' + esc(p.approveDesc) + '</div>'
+        + '</div>'
+        + '<div class="' + holdClass + '" onclick="selectChoice(' + i + ',\'hold\')">'
+          + '<div class="choice-icon">🛑</div>'
+          + '<div class="choice-label">' + esc(p.holdLabel) + '</div>'
+          + '<div class="choice-desc">' + esc(p.holdDesc) + '</div>'
+        + '</div>'
+      + '</div>'
+      + reasonsHtml
+      + '<button class="confirm-btn" onclick="confirmDecision(' + i + ')" ' + (isValid ? '' : 'disabled') + '>Confirm My Decision</button>'
+      + '</div>';
+  }
+
+  return '<div class="proposal-wrap">'
+    + '<div class="context-strip">'
+      + '<span class="context-tag">' + esc(p.context) + '</span>'
+      + '<div style="display:flex;align-items:center;gap:0.625rem;flex-shrink:0;">'
+        + '<span class="scenario-counter">Scenario ' + (i + 1) + ' of ' + PROPOSALS.length + '</span>'
+        + '<span class="stake-badge">' + esc(p.stake) + '</span>'
+      + '</div>'
+    + '</div>'
+    + '<div class="situation">' + esc(p.situation) + '</div>'
+    + '<div class="ai-brief">'
+      + '<div class="ai-brief-header"><div class="ai-brief-dot"></div><div class="ai-brief-label">AI-Generated Proposal · Awaiting Decision</div></div>'
+      + '<div class="ai-brief-body">'
+        + '<div class="ai-headline">' + esc(p.headline) + '</div>'
+        + '<div class="metrics-grid">' + metricsHtml + '</div>'
+        + '<div class="ai-summary">' + esc(p.recommendation) + '</div>'
+      + '</div>'
+    + '</div>'
+    + traceBtnHtml
+    + traceHtml
+    + bottomHtml
+    + '</div>';
+}
+
+function buildScorecard() {
+  var correctCount = 0, money = 0, inspected = 0;
+  PROPOSALS.forEach(function(p, i) {
+    var r = state.rounds[i];
+    var ok = r.chosen === p.correctDecision;
+    if (ok) {
+      if (r.chosen === 'approve' && p.approveReasons.length > 0) {
+        ok = r.approveReasonIdx !== null && p.approveReasons[r.approveReasonIdx].correct;
+      } else if (r.chosen === 'hold' && p.holdReasons.length > 0) {
+        ok = r.holdReasonIdx !== null && p.holdReasons[r.holdReasonIdx].correct;
+      }
+    }
+    if (ok) { correctCount++; money += p.stakeK; }
+    if (r.inspected) inspected++;
+  });
+  var moneyStr = money >= 1000 ? '$' + (money/1000).toFixed(1).replace('.0','') + 'M' : '$' + money + 'K';
+
+  return '<div class="scorecard">'
+    + '<div class="scorecard-header">'
+      + '<div class="sc-eyebrow">Your 4-Minute Executive Summary</div>'
+      + '<div class="sc-title">Warm-Up Complete</div>'
+      + '<div class="sc-subtitle">You reviewed three AI-prepared business proposals totalling $950K in decisions.</div>'
+    + '</div>'
+    + '<div class="sc-body">'
+      + '<div class="sc-stats">'
+        + '<div class="sc-stat green"><div class="sc-stat-label">Sound Decisions</div><div class="sc-stat-value">' + correctCount + ' / 3</div></div>'
+        + '<div class="sc-stat amber"><div class="sc-stat-label">Money Protected / Recovered</div><div class="sc-stat-value">' + moneyStr + '</div></div>'
+        + '<div class="sc-stat green"><div class="sc-stat-label">Raw Data Checked</div><div class="sc-stat-value">' + inspected + ' / 3</div></div>'
+      + '</div>'
+      + '<div class="habits-title">3 Habits to Carry Into Today\'s Workshop</div>'
+      + '<div class="habit-card"><strong>1. Look Underneath Averages</strong> — Positive pilot ratings or fast average times can hide mix shifts and repeat work. Check all parameters side by side.</div>'
+      + '<div class="habit-card"><strong>2. Follow the Actual Cash &amp; Sample Counts</strong> — Check net spend (payroll + overtime + licence fees) and verify how many people or tickets were actually counted.</div>'
+      + '<div class="habit-card"><strong>3. Verify Before Approving — Don\'t Reject Everything</strong> — Pause 15 seconds to connect the raw data points. Hold shaky rollouts, and back solid cases when evidence holds up.</div>'
+      + '<div class="sc-actions">'
+        + '<button class="reset-btn" onclick="resetAll()">↺ Try Again</button>'
+        + '<a href="/two-truths/" class="warmup2-link">Try Warm-Up 2 →</a>'
+      + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+// ═══════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════
+function render() {
+  var app = document.getElementById('app');
+  if (!app) return;
+  if (state.showScorecard) {
+    app.innerHTML = buildScorecard();
+  } else {
+    app.innerHTML = buildOnboarding() + '<div id="round-slot">' + buildProposal(state.round) + '</div>';
+  }
+  syncTimer();
+  syncPill();
+}
+function patchRound(i) {
+  var slot = document.getElementById('round-slot');
+  if (slot) slot.innerHTML = buildProposal(i);
+}
+
+// ═══════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+  render();
+  startTimer();
+});
+</script>
+</body>
+</html>

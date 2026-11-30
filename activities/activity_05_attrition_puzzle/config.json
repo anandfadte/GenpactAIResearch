@@ -1,44 +1,44 @@
 {
   "id": "activity_05",
-  "slug": "attrition-puzzle",
+  "slug": "assessor-attrition",
   "title": "The Attrition Puzzle",
-  "subtitle": "Voluntary attrition has gone from 8% to 18% in 12 months. Where are people going and why?",
-  "domain": "People Analytics",
+  "subtitle": "One in five specialist assessors left last year. The board wants an explanation and a plan in three weeks.",
+  "domain": "People & Talent",
   "duration_minutes": 35,
   "ai_tool": "Claude, Copilot, ChatGPT, etc.",
-  "difficulty": "Hard",
+  "difficulty": "Medium",
   "phases": 5,
   "data_files": [
     {
-      "filename": "Workforce_Snapshot.xlsx",
-      "display_name": "Workforce Snapshot",
+      "filename": "Exit_Interview_Themes.csv",
+      "display_name": "Exit Interview Themes",
       "type": "excel",
       "role": "primary_data"
     },
     {
-      "filename": "Exit_Survey_Data.xlsx",
-      "display_name": "Exit Survey Data",
-      "type": "excel",
-      "role": "primary_data"
-    },
-    {
-      "filename": "Compensation_Analysis.xlsx",
-      "display_name": "Compensation Analysis",
-      "type": "excel",
+      "filename": "Team_Structure_Report.txt",
+      "display_name": "Team Structure Report",
+      "type": "docx",
       "role": "supporting_source"
     },
     {
-      "filename": "CHRO_Email_Thread.docx",
-      "display_name": "CHRO Email Thread",
+      "filename": "Compensation_Benchmarking_Report.txt",
+      "display_name": "Compensation Benchmarking Report",
+      "type": "docx",
+      "role": "distractor"
+    },
+    {
+      "filename": "Recruiter_Market_Commentary.txt",
+      "display_name": "Recruiter Market Commentary",
       "type": "docx",
       "role": "distractor"
     }
   ],
   "learning_objectives": [
-    "Use AI to find where attrition is actually concentrated, not where people assume it is",
-    "Distinguish between what exit surveys say and what workforce data shows",
-    "Identify pay compression as a structural driver hidden inside survey responses",
-    "Build a retention brief that names the specific problem and a costed fix"
+    "Identify where attrition is concentrated before accepting a surface-level cause",
+    "Test whether a compensation explanation is supported by where leavers actually go",
+    "Cross-reference exit interview themes with structural data to find the pattern",
+    "Distinguish between the stated reason for leaving and the structural cause"
   ],
-  "deliverable": "One-page retention brief for the CHRO board presentation"
+  "deliverable": "One-page HR director briefing: finding, evidence, so what, recommendation"
 }

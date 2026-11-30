@@ -1,0 +1,11 @@
+Exit_ID,Exit_Date,Tenure_Years_at_Exit,Team_Manager,Primary_Exit_Reason,Secondary_Exit_Reason,Destination_Type,New_Job_Title,Approx_Salary_Change_Percent,Pay_Cited_in_Exit_Interview
+EXIT-001,15/11/2022,1.3,Manager_C,Pay,Personal_Reasons,Other_Industry,Claims_Handler,+22%,Yes
+EXIT-002,08/05/2023,2.6,Manager_A,Lack_of_Progression,Management_Style,TPA,Senior_Assessor,+3%,No
+EXIT-003,21/08/2023,3.9,Manager_B,Caseload_Without_Support,Lack_of_Progression,TPA,Lead_Assessor,+5%,No
+EXIT-004,13/01/2024,2.2,Manager_A,Lack_of_Progression,Management_Style,NHS,Band_7_Assessor,-4%,No
+EXIT-005,04/03/2024,3.4,Manager_B,Lack_of_Progression,Caseload_Without_Support,TPA,Senior_Assessor,+4%,No
+EXIT-006,27/05/2024,2.9,Manager_A,Caseload_Without_Support,Lack_of_Progression,NHS,Band_7_Assessor,-6%,No
+EXIT-007,09/07/2024,3.1,Manager_B,Lack_of_Progression,Pay,Competitor_Insurer,Assessor_Team_Lead,+16%,Yes
+EXIT-008,16/09/2024,4.0,Manager_A,Lack_of_Progression,Pay,NHS,Band_8a_Specialist,+12%,Yes
+EXIT-009,07/10/2024,2.7,Manager_B,Caseload_Without_Support,Management_Style,TPA,Senior_Assessor,+3%,No
+EXIT-010,18/11/2024,5.3,Manager_D,Early_Retirement,Personal_Reasons,N/A,N/A,N/A,No

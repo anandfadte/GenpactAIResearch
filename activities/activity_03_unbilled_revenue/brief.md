@@ -1,32 +1,32 @@
 # The Brief
 
-> Align on the CFO's question and decompose it into researchable billing hypotheses. (~3 minutes)
+> Align on the CFO's decision and decompose it into researchable questions. (~3 minutes)
 
 ## research_mode
-Research Framing | Decomposing a revenue leakage symptom into testable hypotheses about billing process failures
+Research Framing | Breaking a financial gap into root-cause hypotheses before assuming what caused it
 
 ## scenario
 
-Your client is a professional services firm with 340 active client accounts. An internal audit flagged that about $4.2 million in delivered services went unbilled last quarter, roughly 6.8% of total quarterly revenue. The gap has been growing: it was 3.1% two quarters ago and 4.9% last quarter.
+MetLife UK's quarterly billing reconciliation has flagged a £2.1M gap — the difference between premiums expected from active group schemes and premiums actually collected. The schemes are live. The members are covered. The money has not arrived.
 
-The CFO needs a clear answer before the earnings call: where is the leakage, and is it getting worse? Is it specific clients, service lines, or contract types, and how much can be recovered?
+The Finance Director thinks it is the billing system migration in Q3. The Operations team thinks it is admin error at scheme level. The CFO is not interested in opinions. She needs to know the root cause, the size of each contributing factor, and what it will take to close the gap — before she presents at the quarterly board in ten days.
 
-Her mandate to your pod: "The auditors found the gap. I need you to tell me why it exists, where it's concentrated, and what we bill tomorrow morning."
+Your pod needs to find where the gap is concentrated, not just confirm that the gap exists.
 
 ## context
 
-You will receive a 4-file data pack in Phase 2. Before touching any files, align as a group on the exact question the CFO needs answered.
+You will receive a 4-file data pack in Phase 2. Before opening any file, align as a group on what the CFO is actually asking.
 
 ## do_this
 
-1. Read the scenario out loud. As a group, write one sentence: what decision does the CFO actually need to make? No AI tools until everyone agrees on the sentence.
-2. Generate 4 to 6 possible causes of billing leakage in a professional services firm. Push back if the first list feels like generic best practices.
-3. Pick your top 2 hypotheses. These are the causes that, if confirmed with data, would explain the largest share of the $4.2M gap.
+1. Read the scenario out loud. As a group, write one sentence: what does the CFO need to know before she can present at the board?
+2. Generate 4 to 6 specific, testable hypotheses about what could cause £2.1M in premiums to go uncollected across active schemes. Think about system issues, process steps, timing, scheme lifecycle events, and human error — separately.
+3. Pick your top 2. These are the hypotheses that, if confirmed with data, would explain the largest share of the gap and point to a specific fix.
 
 ## prompting_guideline
 
-Give your AI a revenue assurance role rather than a helpful assistant role. Paste the full scenario and ask it to surface testable hypotheses about where billing breaks down. When the first list comes back, push on it: what would you need to find by reconciling delivery logs against invoices to confirm or rule out each one?
+Give your AI a revenue assurance analyst role. Paste the full scenario and ask it to generate testable hypotheses about what could cause a systematic billing gap across active group insurance schemes. For each hypothesis, ask: what pattern would you expect to see in the billing data if this hypothesis were true?
 
 ## checkpoint
 
-The CFO is not asking for a list of possibilities. She needs a specific hypothesis: which process breaks down, for which accounts or service lines, and why it has been getting worse. Can your pod answer that in one sentence?
+Can every member of your pod state the CFO's question in one sentence without using the word "gap"? If your sentence describes the symptom rather than the decision, start over.

@@ -1,0 +1,81 @@
+Broker_ID,Broker_Name,Tier,Total_Support_Cost_GBP,New_Premium_Written_GBP,Prev_Year_New_Premium_GBP,YoY_Change_Percent,No_Policies_Written
+ENH-001,Hartley & Associates,Enhanced,18000,520000,482000,7.9,18
+ENH-002,Pemberton Group,Enhanced,16000,440000,500000,-12.0,15
+ENH-003,Carrington Brokers Ltd,Enhanced,20000,380000,464000,-18.1,13
+ENH-004,Whitfield IFA,Enhanced,15000,290000,382000,-24.1,10
+ENH-005,Orion Financial Partners,Enhanced,14000,360000,423000,-14.9,12
+ENH-006,Ashby & Partners Ltd,Enhanced,16000,410000,394000,4.1,14
+ENH-007,Meridian Risk Solutions,Enhanced,18000,340000,436000,-22.0,12
+ENH-008,Bridgewater Consulting,Enhanced,12000,280000,406000,-31.0,10
+ENH-009,Summit Employee Benefits,Enhanced,15000,420000,374000,12.3,15
+ENH-010,Redwood IFA,Enhanced,14000,310000,378000,-18.0,11
+ENH-011,Kelvin & Moore Brokers,Enhanced,12000,260000,352000,-26.1,9
+ENH-012,Fairview Corporate Brokers,Enhanced,10000,90000,214000,-57.9,3
+STD-001,Brightwell Group,Standard,6200,780000,724000,7.7,27
+STD-002,Stonegate Benefits,Standard,5800,742000,692000,7.2,26
+STD-003,Heaton Financial,Standard,5600,726000,678000,7.1,25
+STD-004,Clifton Risk,Standard,5400,710000,668000,6.3,24
+STD-005,Marshfield IFA,Standard,5200,698000,644000,8.4,24
+STD-006,Colton Employee Benefits,Standard,5800,682000,636000,7.2,23
+STD-007,Ashford Consulting,Standard,5600,668000,614000,8.8,23
+STD-008,Pembrook Advisors,Standard,5000,654000,606000,7.9,22
+STD-009,Linden Corporate,Standard,5200,642000,590000,8.8,22
+STD-010,Northgate IFA,Standard,5400,628000,578000,8.7,22
+STD-011,Cranfield Benefits,Standard,4800,614000,572000,7.3,21
+STD-012,Halton Risk Partners,Standard,5000,602000,558000,7.9,21
+STD-013,Moorfield Group,Standard,4600,590000,548000,7.7,20
+STD-014,Redhill Advisors,Standard,4800,578000,536000,7.8,20
+STD-015,Sutton Financial,Standard,4600,566000,522000,8.4,19
+STD-016,Briarwood IFA,Standard,4400,554000,512000,8.2,19
+STD-017,Clearwater Benefits,Standard,5000,544000,500000,8.8,19
+STD-018,Westfield Risk,Standard,4800,534000,492000,8.5,18
+STD-019,Fairfax Corporate,Standard,4600,522000,484000,7.9,18
+STD-020,Thornton Advisors,Standard,4400,514000,476000,8.0,18
+STD-021,Pemberton Consulting,Standard,4200,504000,468000,7.7,17
+STD-022,Blackwell Employee Benefits,Standard,5200,496000,456000,8.8,17
+STD-023,Oakfield IFA,Standard,4800,488000,450000,8.4,17
+STD-024,Whitmore Financial,Standard,4600,480000,444000,8.1,16
+STD-025,Carleton Group,Standard,4400,472000,436000,8.3,16
+STD-026,Birchwood Risk,Standard,4200,464000,428000,8.4,16
+STD-027,Meridian IFA,Standard,5600,458000,424000,8.0,16
+STD-028,Lynton Benefits,Standard,5400,448000,414000,8.2,15
+STD-029,Ashmore Consulting,Standard,5200,440000,408000,7.8,15
+STD-030,Crown Financial,Standard,4800,432000,400000,8.0,15
+STD-031,Greenfield IFA,Standard,4600,422000,390000,8.2,15
+STD-032,Belmont Risk Partners,Standard,4400,414000,384000,7.8,14
+STD-033,Hexham Advisory,Standard,4200,406000,376000,8.0,14
+STD-034,Chelston Benefits,Standard,5400,398000,368000,8.2,14
+STD-035,Cornfield Consulting,Standard,5200,390000,362000,7.7,13
+STD-036,Orion Advisory,Standard,5000,384000,356000,7.9,13
+STD-037,Kelsey IFA,Standard,4800,376000,348000,8.0,13
+STD-038,Holt Corporate Group,Standard,4600,368000,342000,7.6,13
+STD-039,Priory Financial,Standard,4400,362000,336000,7.7,12
+STD-040,Sterling Benefits,Standard,4200,354000,328000,7.9,12
+STD-041,Compton Risk Partners,Standard,5200,348000,322000,8.1,12
+STD-042,Avon Advisory,Standard,5000,340000,316000,7.6,12
+STD-043,Northbrook IFA,Standard,4800,334000,310000,7.7,11
+STD-044,Ashby Consulting,Standard,4600,326000,302000,7.9,11
+STD-045,Meadowfield Benefits,Standard,4400,320000,298000,7.4,11
+STD-046,Redwood Advisory,Standard,4200,312000,290000,7.6,11
+STD-047,Clifton IFA,Standard,5400,306000,284000,7.7,11
+STD-048,Halton Advisory,Standard,5200,298000,276000,8.0,10
+STD-049,Westridge Benefits,Standard,5000,292000,272000,7.4,10
+STD-050,Ferndale Consulting,Standard,4800,286000,266000,7.5,10
+STD-051,Oakham IFA,Standard,4600,280000,260000,7.7,10
+STD-052,Lyndhurst Risk,Standard,4400,274000,254000,7.9,9
+STD-053,Bridgeway Advisory,Standard,4200,268000,248000,8.1,9
+STD-054,Colwell Benefits,Standard,5000,264000,246000,7.3,9
+STD-055,Sutton IFA,Standard,4800,258000,240000,7.5,9
+STD-056,Moorfield Risk,Standard,4600,252000,234000,7.7,9
+STD-057,Greenway Advisory,Standard,4400,246000,228000,7.9,8
+STD-058,Birchfield Benefits,Standard,4200,240000,224000,7.1,8
+STD-059,Carrington Advisory,Standard,5000,236000,220000,7.3,8
+STD-060,Thornwood IFA,Standard,4800,230000,214000,7.5,8
+STD-061,Pembridge Group,Standard,4600,226000,210000,7.6,8
+STD-062,Kelvin Advisory,Standard,4400,220000,206000,6.8,8
+STD-063,Ashfield Benefits,Standard,4200,216000,202000,6.9,7
+STD-064,Holt IFA,Standard,4000,210000,196000,7.1,7
+STD-065,Priors Risk Partners,Standard,5000,206000,194000,6.2,7
+STD-066,Fairwood Consulting,Standard,4800,200000,188000,6.4,7
+STD-067,Sterling IFA,Standard,4600,196000,184000,6.5,7
+STD-068,Whitmore Risk,Standard,4400,192000,180000,6.7,7

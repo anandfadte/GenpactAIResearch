@@ -1,24 +1,24 @@
 # Insight Framing
 
-> Turn your findings into a clear revenue recovery story. (~5 minutes)
+> A finding is what the data says. An insight is why it changes what the CFO presents to the board. (~5 minutes)
 
 ## research_mode
-Evidence Synthesis | Converting reconciliation findings into an actionable leakage report with recovery priorities
+Evidence Synthesis | Converting billing gap findings into a recoverable revenue assessment with a named root cause and a specific action plan
 
 ## context
 
-You now have data showing where the $4.2M leakage lives. Your job is to frame this as a clear story the CFO can act on: distinguishing recoverable revenue from structural leakage and prioritising what to bill first.
+Your pod has profiled the data, tested hypotheses, and triangulated across sources. Now distil the findings into three sharp insights the CFO can present to the board. The CFO needs to explain where the gap came from, how much of it is recoverable, and what will be done to prevent it recurring — not just that the gap exists.
 
 ## do_this
 
-1. Turn each finding into one sentence: how much leaked, why, and whether it is recoverable. Aim for three to five.
-2. Take them to your AI tool and ask it to rank by dollar amount and speed of recovery. Push back if everything lands in the "recover immediately" bucket.
-3. Keep your three strongest insights. Distinguish what can be billed this week from what requires a client conversation.
+1. Turn each finding into one sentence: what you found, what it means for the £2.1M gap, and what should happen next — this week and this quarter. Aim for three to five.
+2. Take your drafts to your AI tool and ask it to push back: is each insight specific enough to present to a board, and does it name a recoverable amount or a process change? Ask it to identify the weakest link in the evidence for each.
+3. Keep your three strongest. Each one should answer: how much, why, and what next — not just that the gap is there.
 
 ## prompting_guideline
 
-Frame each insight as the amount, the root cause, and the recommended action. Ask your AI to draft a one-sentence statement for each that a CFO could read and immediately know what to do, including the dollar amount and whether it is recoverable. When stress-testing the recovery timeline, ask about client relationship risk: some of this revenue may be months old and clients may dispute late invoices.
+Give your AI a CFO's lens: "You are a CFO preparing a board presentation. For each of these insights, tell me: is this specific enough to present, does it name a recoverable amount or a preventive action, and what would a board member challenge?" An insight that describes the gap without explaining its cause or quantifying what is recoverable is not ready for a board.
 
 ## checkpoint
 
-Read your three insights aloud. Would a CFO hearing them for the first time know exactly how much money is at stake and what to do about it? If not, sharpen them.
+Read your three insights aloud. Can the CFO present each one without a follow-up question? Each insight should answer: how much of the £2.1M comes from this cause, is it recoverable, and what changes to prevent it next quarter?

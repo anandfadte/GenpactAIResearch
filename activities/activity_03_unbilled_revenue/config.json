@@ -1,44 +1,44 @@
 {
   "id": "activity_03",
-  "slug": "unbilled-revenue",
-  "title": "The Unbilled Revenue Leak",
-  "subtitle": "The company delivered $4.2M in services last quarter that never got invoiced. Why?",
-  "domain": "Revenue Assurance",
+  "slug": "premium-leakage",
+  "title": "The Missing Premiums",
+  "subtitle": "£2.1M of expected group scheme premiums went uncollected. Find the gap before the quarterly board.",
+  "domain": "Finance & Billing",
   "duration_minutes": 35,
   "ai_tool": "Claude, Copilot, ChatGPT, etc.",
-  "difficulty": "Hard",
+  "difficulty": "Medium",
   "phases": 5,
   "data_files": [
     {
-      "filename": "Service_Delivery_Log.xlsx",
-      "display_name": "Service Delivery Log",
+      "filename": "Billing_Reconciliation_Report.csv",
+      "display_name": "Billing Reconciliation Report",
       "type": "excel",
       "role": "primary_data"
     },
     {
-      "filename": "Billing_System_Extract.xlsx",
-      "display_name": "Billing System Extract",
-      "type": "excel",
-      "role": "primary_data"
-    },
-    {
-      "filename": "Account_Manager_Notes.docx",
-      "display_name": "Account Manager Notes",
+      "filename": "Policy_Amendment_Log.txt",
+      "display_name": "Policy Amendment Log",
       "type": "docx",
       "role": "supporting_source"
     },
     {
-      "filename": "Finance_VP_Email.docx",
-      "display_name": "Finance VP Email",
+      "filename": "Finance_Month_End_Commentary.txt",
+      "display_name": "Finance Month-End Commentary",
+      "type": "docx",
+      "role": "distractor"
+    },
+    {
+      "filename": "New_Business_Pipeline.txt",
+      "display_name": "New Business Pipeline",
       "type": "docx",
       "role": "distractor"
     }
   ],
   "learning_objectives": [
-    "Use AI to reconcile delivery records against billing records to find gaps",
-    "Detect systematic billing failures vs. one-off exceptions",
-    "Quantify revenue leakage by root cause category",
-    "Distinguish contractual write-offs from process failures"
+    "Break a financial gap into testable root-cause hypotheses",
+    "Distinguish between a system issue, a process gap, and a data quality problem",
+    "Assess whether a narrative explanation is supported by the underlying data",
+    "Identify which data source contains the highest-concentration evidence"
   ],
-  "deliverable": "Revenue leakage report with quantified gaps and recovery plan"
+  "deliverable": "One-page CFO briefing: finding, evidence, so what, recommendation"
 }

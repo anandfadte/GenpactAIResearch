@@ -1,44 +1,44 @@
 {
   "id": "activity_01",
-  "slug": "client-health",
-  "title": "The Client Health Check",
-  "subtitle": "Is this account really in crisis, or is something else going on?",
-  "domain": "Client Management",
+  "slug": "claims-backlog",
+  "title": "The Claims Backlog",
+  "subtitle": "Average processing time tripled in six months. The COO needs to know where and why before the board.",
+  "domain": "Claims Operations",
   "duration_minutes": 35,
   "ai_tool": "Claude, Copilot, ChatGPT, etc.",
   "difficulty": "Medium",
   "phases": 5,
   "data_files": [
     {
-      "filename": "Client_Satisfaction_Tracker.xlsx",
-      "display_name": "Client Satisfaction Tracker",
+      "filename": "Claims_Pipeline_Data.csv",
+      "display_name": "Claims Pipeline Data",
       "type": "excel",
       "role": "primary_data"
     },
     {
-      "filename": "Support_Ticket_Summary.docx",
-      "display_name": "Support Ticket Summary",
+      "filename": "Assessor_Capacity_Report.txt",
+      "display_name": "Assessor Capacity Report",
       "type": "docx",
       "role": "supporting_source"
     },
     {
-      "filename": "Relationship_Manager_Email.docx",
-      "display_name": "Relationship Manager Email",
+      "filename": "Medical_Provider_SLA_Report.txt",
+      "display_name": "Medical Provider SLA Report",
       "type": "docx",
       "role": "distractor"
     },
     {
-      "filename": "Industry_Benchmark_NPS.docx",
-      "display_name": "Industry NPS Benchmark",
+      "filename": "Staff_Survey_Highlights.txt",
+      "display_name": "Staff Survey Highlights",
       "type": "docx",
       "role": "distractor"
     }
   ],
   "learning_objectives": [
-    "Use AI to analyze client satisfaction data across service lines",
-    "Detect statistical unreliability in survey data (low response rates)",
-    "Recognize stakeholder-driven score changes vs real service issues",
-    "Separate signal from noise in escalation and CSAT metrics"
+    "Decompose an operational symptom into stage-level hypotheses before prompting",
+    "Profile data quality and coverage before drawing conclusions",
+    "Distinguish between a root cause and a downstream symptom in process data",
+    "Identify when a source's author has an interest in a particular conclusion"
   ],
-  "deliverable": "Client health assessment with recommended action plan"
+  "deliverable": "One-page COO briefing: finding, evidence, so what, recommendation"
 }

@@ -1,31 +1,31 @@
 # Source Triage
 
-> Assess what you actually have before you start reconciling. (~5 minutes)
+> Audit every file in your pack before trusting any of it. (~5 minutes)
 
 ## research_mode
-Source Auditing | Evaluating data completeness, matching keys, and potential blind spots in billing and delivery records
+Source Auditing | Evaluating data provenance, recency, scope, and whether a narrative explanation is supported by the underlying data
 
 ## context
 
-A reconciliation is only as good as the join. If the delivery system and the billing system do not share a reliable matching field, you are guessing, not analysing. Find that out before you start matching records.
+Four files. The billing reconciliation data is your primary source. The other three will each suggest a different explanation for the gap — only one of them will hold up when you test it against the numbers. Know what each file is and who made it before you decide which explanation to investigate first.
 
 ## files
 
-- Service_Delivery_Log.xlsx
-- Billing_System_Extract.xlsx
-- Account_Manager_Notes.docx
-- Finance_VP_Email.docx
+- Billing_Reconciliation_Report.csv
+- Policy_Amendment_Log.txt
+- Finance_Month_End_Commentary.txt
+- New_Business_Pipeline.txt
 
 ## do_this
 
-1. Open each file and write one line about it: what it contains, what period it covers, and whether the data can be matched across files.
-2. For each file, ask three things: Is it current? Can you join delivery records to billing records using it? Are the amounts system-generated or manually entered estimates?
-3. As a group, decide which sources you trust and which join keys you will use for the reconciliation.
+1. Open each file and write one line about it: what it is, who produced it, what it is trying to show, and whether it covers the right period and scope.
+2. For each file, ask three questions: Is the data current and does it cover the full quarter? Does it cover all 280 group schemes or only a subset? Does the author have an interest in attributing the gap to a particular cause?
+3. As a group, decide which files provide primary evidence and which are offering an interpretation — before you start building your analysis.
 
 ## prompting_guideline
 
-For each file, ask your AI whether it is current, whether the data can be joined across files, and whether the amounts are system-generated or manually estimated. Focus on joinability and completeness rather than insights. Ask for the strongest reason to doubt each source.
+For each file, ask your AI: "What is this source, who produced it, and is there any reason the author might favour a particular explanation for the billing gap? What is the strongest reason to doubt this source?" Do this for all four files before drawing any conclusions.
 
 ## checkpoint
 
-Can you state the total delivered value, total billed value, and the gap, and do those numbers match the $4.2M the auditors found?
+Has your pod identified which file is most likely to offer a narrative explanation without full supporting data? The Finance commentary and the Operations log both suggest a cause. Only one of them is backed by scheme-level evidence. Which is which?

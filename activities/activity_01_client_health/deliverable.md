@@ -1,51 +1,63 @@
 # Deliver & Debrief
 
-> Build the assessment, present it, then see how the activity was designed. (~7 minutes)
+> Build the COO briefing, present it, then see how the activity was designed. (~7 minutes)
 
 ## research_mode
-Executive Communication | Packaging client health analysis into a stakeholder-ready assessment with prioritised actions
+Executive Communication | Packaging claims process analysis into a board-ready briefing with a named root cause and a specific action
 
 ## context
 
-Your output is a one-page client health assessment for the account leader. Write it for someone heading into a client review meeting, not for someone who wants to understand your methodology. The account leader needs to know the real state of the account by service line, what is driving the score drop, and what to do first.
+Your output is a one-page COO briefing. Write it for someone heading into a board meeting in four days, not for someone who wants to understand your methodology. The COO needs to know which stage is broken, what is causing the delay, and what to do first.
+
+The format is fixed:
+
+**FINDING** — One sentence. What is the root cause of the backlog?
+
+**EVIDENCE** — Three bullet points. Each must reference a specific number from the data.
+
+**SO WHAT** — One sentence. What does this mean for MetLife UK operationally or commercially?
+
+**RECOMMENDATION** — One sentence. What specifically should the COO do first, and by when?
 
 ## do_this
 
-1. Brief your AI tool with your three insights, the audience, and the output format. Use the prompting guideline below as your template.
-2. Review the first draft as a group. Check every number traces to your data, tighten the language, cut anything you cannot support.
+1. Brief your AI tool with your three insights, the audience, and the fixed format above. Say explicitly: "Do not add any claims or numbers beyond what I have given you."
+2. Review the first draft as a group. Check every number traces back to the pipeline data. Tighten the language. Cut anything you cannot support.
 3. Choose a presenter and share the deliverable with the group.
 
 Discuss as a group:
 - Which source did you trust most? What earned that trust?
-- Where did the AI change your thinking? Where did you overrule it?
+- Where did AI change your thinking? Where did you overrule it?
 - If you had one more hour, what would you verify first?
 
 ## prompting_guideline
 
-Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the exact format you need. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this assessment, not the AI's. Everyone in the group should read the final version once before it is presented.
+Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the fixed format. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this briefing, not the AI's. Everyone in the group should read the final version once before it is presented.
 
 ## checkpoint
 
-Could the account leader take this into a client review meeting and present it without asking you a single clarifying question? That is the standard.
+Could the COO take this into a board meeting and present it without asking you a single clarifying question? That is the standard.
 
 ## reveal_distractors
 
-**Relationship Manager email:** Pure emotional escalation. "I think we're 90 days from losing this account" is based on one phone call, no data. The RM's commission depends on the account: he has every reason to overreact. "I've seen this pattern before" is availability bias, pattern-matching from a different client. If your pod's action plan started with an emergency response before checking the data, the email set the tone instead of the evidence.
+**Medical Provider SLA Report:** The report shows 94% SLA compliance from medical providers — which looks reassuring. What it does not report is the form rejection rate. Medical providers are processing their responses within SLA, but they are rejecting claim forms that do not meet new NHS standardisation requirements introduced in January. The SLA metric measures response time, not first-time acceptance. If your pod concluded that the external providers were compliant and looked elsewhere for the bottleneck, the SLA metric sent you in the wrong direction.
 
-**Industry NPS benchmark:** Compares annual relationship NPS (one survey per year) to the client's transactional NPS (measured after each interaction). Transactional NPS is always lower and more volatile: it is measuring something different. Also, the benchmark covers all outsourcing combined, not this specific service mix. If your pod said "we're in the watch zone," an apples-to-oranges benchmark drove the diagnosis.
+**Staff Survey Highlights:** The survey shows an 18-point drop in morale scores for the claims assessment team over six months. This is real and worth noting — but it is a symptom, not a cause. The team's morale dropped because they are spending the majority of their time managing form rejections and re-submissions rather than doing assessment work. If your pod identified morale as a driver of the slowdown, you measured the effect, not the cause.
 
 ## reveal_quirks
 
-**Analytics service line: 12% response rate.** Only 2 people are responding to the survey. The scores could swing from 9.0 to 3.0 based on one person's mood. If you reported the Analytics score decline as a real signal, you treated noise as data.
+**Re-submission codes appear from January onwards.** The pipeline data includes a process code column. From January, a new code — "RJ-29b" — appears with increasing frequency on complex claims in the Medical Assessment stage. This code indicates a form rejection requiring re-submission. If your pod did not examine the code column, you would have seen the stage time increase but missed the specific mechanism causing it.
 
-**Stakeholder change in March.** The primary contact for HR Operations changed from David Chen to Sarah Williams. Scores dropped immediately after. This could mean the new contact has higher standards, or the new contact has different expectations that were never aligned, or there was a real service gap that David Chen tolerated. The right answer is probably the second one: the support ticket detail shows the new contact expects same-day response vs the 48-hour SLA.
-
-**Escalation spike in HR Ops.** Escalations went from 2 per month to 11 per month, but this is because the new stakeholder classifies more issues as escalations, not because service quality declined. The threshold changed, not the quality. If you treated escalation count as a service metric without understanding the definition change, you measured the ruler, not the thing.
+**Complex claims (£50k+) account for 80% of the stage-time increase but only 35% of claim volume.** The aggregate average processing time of 26 days is pulled up by a concentration in one claim type. Simple claims under £25k have barely changed. If your pod worked with average processing times across all claim types, the dilution effect hid the concentration.
 
 ## reveal_insight_path
 
-This is not an account in crisis. Three of five service lines are stable or improving. SLAs are being met at 94 to 97% across the board. The blended CSAT drop is driven almost entirely by two factors: a stakeholder change in HR Operations that introduced misaligned expectations (needs a structured expectation-setting conversation, not service credits), and a statistically unreliable Analytics score (needs better survey coverage, not a service improvement plan). The RM's panic is understandable but data-unsupported. The right response is targeted: realign with the new HR Ops stakeholder on SLAs and communication cadence, increase Analytics survey coverage to get real data, and continue doing what's working in the other service lines.
+The backlog is not a capacity problem. It is a form compliance problem. The Medical Assessment stage increased from an average of 3 days to 15 days for complex claims — but only after January, when NHS standardisation requirements for Form ML-29b came into effect. Medical providers began rejecting claim forms that did not meet the new format requirements. Each rejection creates a re-submission loop: the assessor must correct and resubmit the form, the provider re-reviews, the assessor re-chases. Each loop adds an average of 11 days.
+
+The Assessor Capacity Report shows headcount is stable — no assessors left between September and February. But assessors are spending approximately 60% of their time managing re-submissions rather than doing clinical assessment work. This is why the staff survey shows a morale drop: the team is not under-resourced, it is under-effective because the form is wrong.
+
+The fix: redesign the claim submission form to meet the new NHS ML-29b requirements before submission. Estimated impact: Stage 2 returns from 15 days to approximately 4 days within 30 days of the form change. Total processing time would return to approximately 11 days. The COO does not need more assessors. She needs a different form.
 
 ## reveal_takeaway
 
-Within the next 7 days, take one client health metric that concerns you, a CSAT dip, an escalation spike, a renewal conversation, and run it through the same process with your AI tool. Source triage and the decomposition alone will change your response.
+Within the next week, take one operational metric from your own work that has deteriorated, and run a stage-by-stage decomposition with your AI tool before accepting any explanation. The source triage step — asking who produced each piece of data and what it is designed to show — will reveal which explanation the data actually supports and which is based on assumption.

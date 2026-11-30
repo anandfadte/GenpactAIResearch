@@ -1,31 +1,31 @@
 # Source Triage
 
-> Assess what you actually have before you start analysing. (~5 minutes)
+> Audit every file in your pack before trusting any of it. (~5 minutes)
 
 ## research_mode
-Source Auditing | Evaluating data completeness, cost allocation accuracy, and potential blind spots in cloud billing data
+Source Auditing | Evaluating data provenance, methodology, and whether a benchmark comparison is a valid basis for decisions
 
 ## context
 
-Cloud billing exports look comprehensive and usually are not. Services get tagged inconsistently, annual subscriptions appear as one-off spikes, and some tools never show up at all. Understand what your data is hiding before you start reading the numbers.
+Four files. The distribution cost data is your primary source. The other three will each frame the cost increase differently — through the lens of broker relationships, market benchmarks, or new business performance. Know what each file is and who made it before you let any framing influence your analysis.
 
 ## files
 
-- Cloud_Cost_Explorer_Export.xlsx
-- Vendor_Contract_Summary.xlsx
-- CTO_Slack_Thread.docx
-- FinOps_Team_Report.docx
+- Distribution_Cost_Report.csv
+- New_Business_Mix_Report.txt
+- Broker_Satisfaction_Survey.txt
+- Competitor_Commission_Analysis.txt
 
 ## do_this
 
-1. Open each file and write one line about it: what services or vendors it covers, what time period, and how complete it looks.
-2. For each file, ask three things: Does it cover the full trailing 12 months? Does it include all cloud providers and vendor tools? Are the costs system-generated from the billing API or manually estimated?
-3. As a group, decide which sources you trust enough to draw conclusions from, and what gaps to flag.
+1. Open each file and write one line about it: what it is, who produced it, what it is trying to show, and what period or population it covers.
+2. For each file, ask three questions: Is the data current and does it cover all distribution channels and broker tiers? Does it allow you to compare cost and revenue at the same segment level? Does the author or the methodology have an interest in a particular conclusion about the cost increase?
+3. As a group, decide which files provide primary evidence and which provide market context or framing — before you start the analysis.
 
 ## prompting_guideline
 
-For each file, ask your AI whether it is current, whether it covers all cloud providers and vendor tools, and whether the costs are system-generated or manual estimates. Focus on trends and concentration rather than absolute numbers. Ask for the strongest reason to doubt each source.
+For each file, ask your AI: "What is this source, who produced it, and what are the limits of its methodology? Is this a valid basis for a cost-to-income comparison, and what is the strongest reason to doubt it?" Complete this for all four files first.
 
 ## checkpoint
 
-Can you state the total monthly cloud spend, the growth rate, and the top 3 services by spend? If not, profile the data again.
+Has your pod identified which benchmark source has a methodological limitation that makes it an unreliable comparator for MetLife UK's specific distribution mix? If your answer is "all benchmarks are directionally useful," look again. One of these files compares unlike populations.

@@ -1,47 +1,67 @@
 # Deliver & Debrief
 
-> Build the savings plan, present it, then see how the activity was designed. (~7 minutes)
+> Build the COO briefing, present it, then see how the activity was designed. (~7 minutes)
 
 ## research_mode
-Executive Communication | Packaging cost analysis into a board-ready waste map and 90-day savings plan
+Executive Communication | Packaging cost concentration analysis into a commercial decision the COO can act on before the next planning cycle
 
 ## context
 
-Your output is a one-page cloud savings plan. Write it for someone heading into a board meeting, not for someone who wants to understand your methodology. The CTO needs to know the total waste, what is driving it, and what to turn off first.
+Your output is a one-page COO briefing. Write it for someone who needs to make a commercial decision in the next planning cycle, not for someone who wants to understand your methodology. The COO needs to know which segment is driving the cost-to-income deterioration and what specifically changes.
+
+The format is fixed:
+
+**FINDING** — One sentence. Which segment is driving the gap between 41% cost growth and 14% new business growth?
+
+**EVIDENCE** — Three bullet points. Each must reference a specific number from the distribution cost data or the new business mix report.
+
+**SO WHAT** — One sentence. What does this mean for MetLife UK's commercial strategy?
+
+**RECOMMENDATION** — One sentence. What specifically should change in the distribution model, and by when?
 
 ## do_this
 
-1. Brief your AI tool with your three insights, the audience, and the output format. Use the prompting guideline below as your template.
-2. Review the first draft as a group. Check every number traces to your data, tighten the language, cut anything you cannot support.
+1. Brief your AI tool with your three insights, the audience, and the fixed format above. Say explicitly: "Do not add any claims or numbers beyond what I have given you."
+2. Review the first draft as a group. Check every number traces back to the distribution cost data. Tighten the language. Cut anything you cannot support.
 3. Choose a presenter and share the deliverable with the group.
 
 Discuss as a group:
 - Which source did you trust most? What earned that trust?
-- Where did the AI change your thinking? Where did you overrule it?
+- Where did AI change your thinking? Where did you overrule it?
 - If you had one more hour, what would you verify first?
 
 ## prompting_guideline
 
-Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the exact format you need. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this plan, not the AI's. Everyone in the group should read the final version once before it is presented.
+Brief the AI the way you would brief a junior analyst: give it the audience, the decision being supported, your three insights with evidence, and the fixed format. Say explicitly: "Do not add any claims or numbers beyond what I have given you." Then iterate with specific instructions rather than starting over. Your name goes on this briefing, not the AI's. Everyone in the group should read the final version once before it is presented.
 
 ## checkpoint
 
-Could the CTO take this into a board meeting and present it without asking you a single clarifying question? That is the standard.
+Could the COO take this into the next planning cycle meeting and act on it without asking you a single clarifying question? That is the standard.
 
 ## reveal_distractors
 
-**CTO Slack Thread:** The Slack thread blamed the ML team for "spinning up GPU instances without approval." This is true: the ML team's GPU spend is up 280%. But ML compute represents only 8% of total cloud spend. Even a 50% reduction in ML GPU costs would save $22K per month out of a $2.8M monthly bill. If your group anchored on "it's the ML team," the Slack thread diverted you from the larger waste categories.
+**Broker Satisfaction Survey:** The survey shows strong broker satisfaction scores — 78% of surveyed brokers rate MetLife UK's support as "excellent" or "very good." This is accurate. Brokers in the enhanced support tier are satisfied precisely because they receive generous marketing support, co-funding, and dedicated relationship management. Satisfaction and return on investment are different things. A broker who receives above-market support and writes below-average new business can rationally score the relationship very highly. If your pod used the satisfaction survey to justify the enhanced support spend, you measured the beneficiaries' view of a subsidy, not the commercial effectiveness of the investment.
+
+**Competitor Commission Analysis:** The analysis benchmarks MetLife UK's total distribution costs against market commission rates for group protection intermediaries. It concludes that MetLife UK is at or slightly below market rate. This is methodologically invalid for one specific reason: the benchmark population includes full-service brokers who place pension, investment, and general insurance products as well as group protection. These brokers command higher support budgets because they distribute a wider product range. MetLife UK is a protection-only insurer; its broker panel should be benchmarked against protection-specialist intermediaries, not full-service brokers. If your pod used this benchmark to conclude that distribution costs are justified, you compared unlike populations.
 
 ## reveal_quirks
 
-**14 vendor subscriptions billed annually that renewed automatically.** Seven of these are for tools the company stopped using 6 or more months ago. They do not appear in the monthly billing trend because they are annual charges, but they represent $340K per year in pure waste.
+**12 brokers in the enhanced support tier received £180k in support fund payments — an average of £15k each.** The standard tier has 68 brokers who received an average of £5k each in support, totalling £340k. The enhanced tier costs £180k for 12 brokers; the standard tier costs £340k for 68 brokers. When you map new business written against each tier, the standard tier's cost per £ of new premium written is £0.01. The enhanced tier's cost per £ of new premium written is £0.044 — four times higher.
 
-**Development and staging environments are tagged as "production" in the cost data.** If you filtered for production-only costs, you included environments that run 24/7 but only need to run during business hours. This is roughly $95K per month in over-provisioning.
+**The 12 enhanced brokers' new business declined year-on-year despite increased support.** The distribution cost data, when compared against the new business mix report at broker level, shows that 9 of the 12 enhanced support brokers wrote less new group protection business in the most recent year than the year before — in a year when total new business across the panel grew by 14%.
 
 ## reveal_insight_path
 
-The cost-usage gap breaks into four categories: orphaned and idle resources ($210K per month), including storage volumes, load balancers, and IP addresses attached to decommissioned services, which is pure waste recoverable immediately; non-production environments running 24/7 ($95K per month), which are dev, staging, and QA environments that should auto-scale to zero outside business hours and represent a quick engineering win; commitment discount gaps ($160K per month), where the company uses 72% on-demand compute despite having stable baseline usage patterns that would benefit from 1-year reserved instances; and redundant SaaS tools ($65K per month), including three overlapping project management tools, two CI/CD platforms, and the seven auto-renewed unused subscriptions.
+The distribution cost problem is not a market rate problem. It is a concentration problem within one tier.
+
+The 12 enhanced support brokers account for 38% of total distribution cost (£180k out of £520k total) but generated only 11% of new group protection business written (£4.1M out of £37.9M total). The standard tier — 68 brokers — generated 89% of new business at 65% of total cost.
+
+The enhanced tier was originally designed to accelerate new business from large, well-networked intermediaries. The design assumption was that high-touch support would convert into high new business volumes. The data shows the opposite: 9 of the 12 enhanced brokers wrote less new business in the most recent year than the year before. The support investment has not produced the expected commercial return.
+
+The competitor commission analysis is not actionable in this context because it benchmarks against the wrong population. MetLife UK's distribution cost problem is not that it is paying above-market rates — it is that it is concentrating above-market support in a segment that is not producing above-market results.
+
+The recommendation: introduce output-based criteria for enhanced support status, with a minimum new business threshold to qualify. Redirect the support budget from the underperforming enhanced brokers to the top-performing standard tier brokers who are already demonstrating commercial effectiveness. This rebalances the spend without reducing the total distribution investment.
 
 ## reveal_takeaway
 
-Pull one spending report from your own team and ask the same question: is this cost growing because usage is growing, or for some other reason? Run it through the decomposition with your AI tool. You will find at least one line item that does not make sense.
+Within the next week, take one investment or cost line in your own work where the aggregate looks acceptable and ask your AI tool to decompose it by recipient or segment. An average return that looks defensible almost always conceals a concentration where some recipients are generating strong returns and others are generating none. The aggregate hides the decision.

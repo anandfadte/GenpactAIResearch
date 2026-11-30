@@ -1,44 +1,44 @@
 {
   "id": "activity_04",
-  "slug": "vendor-spend",
-  "title": "Cloud & Vendor Spend Creep",
-  "subtitle": "Cloud costs rose 42% while usage grew only 18%. Where is the waste?",
-  "domain": "Technology / Procurement",
+  "slug": "distribution-cost",
+  "title": "The Distribution Drift",
+  "subtitle": "Broker costs grew three times faster than new business. Find the segment driving it.",
+  "domain": "Distribution & Commercial",
   "duration_minutes": 35,
   "ai_tool": "Claude, Copilot, ChatGPT, etc.",
   "difficulty": "Medium",
   "phases": 5,
   "data_files": [
     {
-      "filename": "Cloud_Cost_Explorer_Export.xlsx",
-      "display_name": "Cloud Cost Explorer Export",
+      "filename": "Distribution_Cost_Report.csv",
+      "display_name": "Distribution Cost Report",
       "type": "excel",
       "role": "primary_data"
     },
     {
-      "filename": "Vendor_Contract_Summary.xlsx",
-      "display_name": "Vendor Contract Summary",
-      "type": "excel",
+      "filename": "New_Business_Mix_Report.txt",
+      "display_name": "New Business Mix Report",
+      "type": "docx",
       "role": "supporting_source"
     },
     {
-      "filename": "CTO_Slack_Thread.docx",
-      "display_name": "CTO Slack Thread",
+      "filename": "Broker_Satisfaction_Survey.txt",
+      "display_name": "Broker Satisfaction Survey",
       "type": "docx",
       "role": "distractor"
     },
     {
-      "filename": "FinOps_Team_Report.docx",
-      "display_name": "FinOps Team Report",
+      "filename": "Competitor_Commission_Analysis.txt",
+      "display_name": "Competitor Commission Analysis",
       "type": "docx",
-      "role": "supporting_source"
+      "role": "distractor"
     }
   ],
   "learning_objectives": [
-    "Use AI to decompose cloud spend into usage-driven vs. waste categories",
-    "Detect pricing anomalies, orphaned resources, and commitment gaps",
-    "Distinguish growth-driven cost increases from inefficiency",
-    "Quantify savings opportunities and prioritise by ease of capture"
+    "Segment cost data to identify concentration rather than accepting aggregate trends",
+    "Compare cost and revenue metrics across the same segments simultaneously",
+    "Evaluate whether a benchmark comparison is methodologically valid",
+    "Distinguish between a market-rate justification and a concentration problem"
   ],
-  "deliverable": "Cloud spend analysis with waste map and 90-day savings plan"
+  "deliverable": "One-page COO briefing: finding, evidence, so what, recommendation"
 }

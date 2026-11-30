@@ -1,0 +1,78 @@
+METLIFE UK — GIP CLAIMS OPERATIONS
+MEDICAL PROVIDER SLA COMPLIANCE REPORT | Q4 2024 – Q1 2025
+Prepared by: Provider Relations | Distribution: Claims Operations Leadership
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EXECUTIVE SUMMARY
+
+Overall SLA compliance for medical providers stands at 94% for the period
+October 2024 – February 2025, within the contractual target of 90%.
+
+All six panel providers are individually compliant. No provider is currently
+at risk of SLA breach. Provider Relations considers the panel to be performing
+to a satisfactory standard.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SLA DEFINITION
+
+SLA: Medical provider to issue a clinical decision or information request within
+48 working hours of receiving a complete, valid claim referral.
+
+Measurement: Compliance is calculated as the proportion of referrals for which a
+provider response is received within 48 working hours of referral receipt confirmation.
+
+Exclusions: Referrals returned as incomplete or requiring resubmission are excluded
+from SLA measurement pending resubmission. The SLA clock restarts on receipt of a
+valid resubmission.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MONTHLY SLA COMPLIANCE BY PROVIDER
+
+Provider                | Oct 24 | Nov 24 | Dec 24 | Jan 25 | Feb 25 | Period Avg
+------------------------|--------|--------|--------|--------|--------|----------
+Avon Medical Group      | 98%    | 97%    | 96%    | 97%    | 96%    | 97%
+Meridian Health UK      | 95%    | 94%    | 93%    | 95%    | 94%    | 94%
+ClinAssess Services     | 97%    | 96%    | 95%    | 96%    | 95%    | 96%
+Northern Assessment Ltd | 92%    | 91%    | 91%    | 93%    | 92%    | 92%
+South East Medicals     | 96%    | 95%    | 94%    | 95%    | 94%    | 95%
+Westfield Clinical      | 94%    | 93%    | 92%    | 94%    | 93%    | 93%
+                        |        |        |        |        |        |
+TOTAL (weighted)        | 95%    | 95%    | 94%    | 95%    | 94%    | 94.6%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REFERRAL VOLUMES BY PROVIDER (Feb 2025)
+
+Provider                | Referrals Received | Responded In-SLA | Compliance
+------------------------|-------------------|-----------------|----------
+Avon Medical Group      | 94                | 90              | 96%
+Meridian Health UK      | 112               | 105             | 94%
+ClinAssess Services     | 78                | 74              | 95%
+Northern Assessment Ltd | 83                | 76              | 92%
+South East Medicals     | 67                | 63              | 94%
+Westfield Clinical      | 101               | 94              | 93%
+TOTAL                   | 535               | 502             | 94%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMPLIANCE TREND
+
+The overall panel compliance of 94% is consistent with the same period in
+the prior year (95%). There is no material deterioration in provider SLA
+performance. All providers remain above the contractual 90% threshold.
+
+Provider Relations has no current concerns about the external panel's
+performance or capacity.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEXT STEPS
+
+Routine quarterly review scheduled for April 2025.
+No escalation required at this time.
+
+Prepared by: M. Osei, Provider Relations Manager
+Contact: m.osei@metlifeuk.com
